@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hành trình của chiếc răng · Dentalhub</title>
+<!-- Font từ Fontshare (nguồn đã lưu trong resources/design-resources.js) -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap">
+<style>
+  :root {
+    --ink: #eef6ff;
+    --muted: #a9bdd1;
+    --accent: #3ad1c4;
+    --danger: #ff7a6b;
+    --card: rgba(8, 20, 34, 0.55);
+    --line: rgba(255, 255, 255, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0b1e33;
+    color: var(--ink);
+    font-family: "Satoshi", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  canvas#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px clamp(16px, 4vw, 40px);
+  }
+  .logo { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+  .logo span { color: var(--accent); }
+  .chapter { font-size: 13px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+
+  nav.dots {
+    position: fixed; right: clamp(12px, 3vw, 32px); top: 50%; transform: translateY(-50%);
+    z-index: 3; display: flex; flex-direction: column; gap: 12px;
+  }
+  nav.dots a {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid var(--muted); display: block; transition: .3s;
+  }
+  nav.dots a.on { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+
+  main { position: relative; z-index: 2; }
+  section {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 96px clamp(16px, 6vw, 96px);
+  }
+  .card {
+    max-width: 440px;
+    background: var(--card);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(22px, 3vw, 34px);
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  section.visible .card { opacity: 1; transform: none; }
+  .num { font-size: 13px; letter-spacing: .18em; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+  h1, h2 {
+    font-family: "Clash Display", sans-serif; font-weight: 700;
+    line-height: 1.05; margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(38px, 6vw, 64px); }
+  h2 { font-size: clamp(30px, 4.5vw, 46px); }
+  p { color: var(--muted); font-size: 17px; line-height: 1.6; }
+  .danger .num { color: var(--danger); }
+  .hint { margin-top: 22px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .hint i { width: 18px; height: 28px; border: 1.5px solid var(--muted); border-radius: 10px; position: relative; }
+  .hint i::after {
+    content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 6px;
+    background: var(--accent); border-radius: 2px; transform: translateX(-50%);
+    animation: wheel 1.6s infinite;
+  }
+  @keyframes wheel { 0% { opacity: 0; top: 4px } 40% { opacity: 1 } 100% { opacity: 0; top: 14px } }
+
+  section.right { justify-content: flex-end; }
+  section.center { justify-content: center; text-align: center; }
+  section.center { align-items: flex-end; padding-bottom: 40px; }
+  section.center .card { max-width: 520px; }
+  .cta {
+    display: inline-block; margin-top: 26px;
+    background: var(--accent); color: #04211f;
+    font-weight: 700; font-size: 17px; text-decoration: none;
+    padding: 16px 30px; border-radius: 999px;
+    box-shadow: 0 10px 40px rgba(58, 209, 196, .35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(58, 209, 196, .5); }
+
+  @media (max-width: 700px) {
+    section, section.right { align-items: flex-end; justify-content: center; padding-bottom: 48px; }
+    nav.dots { right: 10px; }
+    p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header>
+  <div class="logo">Dental<span>hub</span></div>
+  <div class="chapter" id="chapter">Chương 1 / 5</div>
+</header>
+
+<nav class="dots" aria-label="Các chương">
+  <a href="#c1" aria-label="Chương 1"></a>
+  <a href="#c2" aria-label="Chương 2"></a>
+  <a href="#c3" aria-label="Chương 3"></a>
+  <a href="#c4" aria-label="Chương 4"></a>
+  <a href="#c5" aria-label="Chương 5"></a>
+</nav>
+
+<main>
+  <section id="c1">
+    <div class="card">
+      <div class="num">Chương 1 · Khởi đầu</div>
+      <h1>Hành trình của chiếc răng</h1>
+      <p>Đây là Răng Nhỏ: trắng sáng, khỏe mạnh, mỗi ngày cùng bạn cười, nói và thưởng thức món ngon.</p>
+      <div class="hint"><i></i> Cuộn xuống để xem câu chuyện</div>
+    </div>
+  </section>
+
+  <section id="c2" class="right danger">
+    <div class="card">
+      <div class="num">Chương 2 · Hiểm họa</div>
+      <h2>Vi khuẩn tấn công</h2>
+      <p>Đồ ngọt và những ngày quên chải răng. Vi khuẩn kéo đến, mảng bám dày lên và những vết sâu bắt đầu xuất hiện.</p>
+    </div>
+  </section>
+
+  <section id="c3">
+    <div class="card">
+      <div class="num">Chương 3 · Thăm khám</div>
+      <h2>Đến với Dentalhub</h2>
+      <p>Máy quét hiện đại soi rõ từng vết sâu. Bác sĩ tìm đúng nguyên nhân và lên phác đồ điều trị nhẹ nhàng, không đau.</p>
+    </div>
+  </section>
+
+  <section id="c4" class="right">
+    <div class="card">
+      <div class="num">Chương 4 · Hồi sinh</div>
+      <h2>Sáng bóng trở lại</h2>
+      <p>Vết sâu được làm sạch và trám kín, vi khuẩn bị đẩy lùi. Răng Nhỏ chắc khỏe và trắng sáng như ngày đầu.</p>
+    </div>
+  </section>
+
+  <section id="c5" class="center">
+    <div class="card">
+      <div class="num">Chương 5 · Nụ cười của bạn</div>
+      <h2>Đến lượt nụ cười của bạn</h2>
+      <p>Kiểm tra răng định kỳ 6 tháng một lần để Răng Nhỏ của bạn luôn khỏe mạnh.</p>
+      <a class="cta" href="#dat-lich">Đặt lịch khám</a>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.getElementById("scene");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0b1e33, 12, 30);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+
+  // ---------- Ánh sáng ----------
+  scene.add(new THREE.HemisphereLight(0xdfefff, 0x1a2233, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  key.position.set(3, 5, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x6fd8ff, 0.8);
+  rim.position.set(-4, 2, -3); scene.add(rim);
+  const dangerLight = new THREE.PointLight(0xff4a3a, 0, 8);
+  dangerLight.position.set(2, 1, 2); scene.add(dangerLight);
+  const scanLight = new THREE.PointLight(0x3ad1c4, 0, 6);
+  scene.add(scanLight);
+
+  // ---------- Chiếc răng ----------
+  const tooth = new THREE.Group();
+  scene.add(tooth);
+  const toothMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.05, side: THREE.DoubleSide });
+
+  // Thân răng: tiện tròn từ một đường cong
+  const profile = [
+    [0.0, 0.95], [0.45, 0.98], [0.78, 0.88], [0.95, 0.6], [0.98, 0.2],
+    [0.9, -0.15], [0.78, -0.4], [0.7, -0.55], [0.0, -0.6]
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  const crown = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), toothMat);
+  tooth.add(crown);
+  // Nắp trên + 4 núm răng
+  const cap = new THREE.Mesh(new THREE.CircleGeometry(0.46, 48), toothMat);
+  cap.rotation.x = -Math.PI / 2; cap.position.y = 0.95; tooth.add(cap);
+  [[0.38, 0.38], [-0.38, 0.38], [0.38, -0.38], [-0.38, -0.38]].forEach(([x, z]) => {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), toothMat);
+    c.scale.set(1, 0.45, 1); c.position.set(x, 0.92, z); tooth.add(c);
+  });
+  // Hai chân răng
+  [-1, 1].forEach(s => {
+    const root = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.9, 32), toothMat);
+    root.rotation.x = Math.PI; root.rotation.z = s * 0.12;
+    root.position.set(s * 0.34, -1.12, 0); tooth.add(root);
+  });
+  tooth.position.y = 0.15;
+
+  // Vết sâu
+  const cavityMat = new THREE.MeshStandardMaterial({ color: 0x3a2314, roughness: 0.9 });
+  const cavities = [];
+  [[0.9, 0.35, 0.3], [-0.6, 0.6, 0.7], [0.2, 1.05, 0.55], [-0.85, 0.0, -0.4], [0.5, 0.2, -0.82]].forEach(([x, y, z], i) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.16 + (i % 2) * 0.06, 20, 16), cavityMat);
+    m.position.set(x, y, z); m.scale.setScalar(0.001);
+    tooth.add(m); cavities.push(m);
+  });
+
+  // Vi khuẩn
+  const bactGeo = new THREE.IcosahedronGeometry(0.09, 1);
+  const bacteria = [];
+  for (let i = 0; i < 46; i++) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: i % 3 ? 0x7bd65a : 0xb06cff, emissive: i % 3 ? 0x2a6a10 : 0x4a1a80, roughness: 0.6
+    });
+    const b = new THREE.Mesh(bactGeo, mat);
+    b.userData = {
+      r: 1.6 + Math.random() * 1.2, speed: 0.3 + Math.random() * 0.6,
+      phase: Math.random() * Math.PI * 2, y: -1.2 + Math.random() * 2.6,
+      wobble: Math.random() * 3
+    };
+    scene.add(b); bacteria.push(b);
+  }
+
+  // Vòng quét
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.45, 0.025, 12, 120),
+    new THREE.MeshBasicMaterial({ color: 0x3ad1c4, transparent: true, opacity: 0 })
+  );
+  ring.rotation.x = Math.PI / 2; scene.add(ring);
+  const ringGlow = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.45, 1.45, 0.25, 64, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0x3ad1c4, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+  );
+  scene.add(ringGlow);
+
+  // Lấp lánh
+  const sparkGeo = new THREE.OctahedronGeometry(0.06);
+  const sparkles = [];
+  for (let i = 0; i < 36; i++) {
+    const s = new THREE.Mesh(sparkGeo, new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffffff : 0x9ff5ec, transparent: true, opacity: 0 }));
+    const a = Math.random() * Math.PI * 2, r = 1.4 + Math.random() * 1.4;
+    s.position.set(Math.cos(a) * r, -1.4 + Math.random() * 3.2, Math.sin(a) * r);
+    s.userData = { phase: Math.random() * 6 };
+    scene.add(s); sparkles.push(s);
+  }
+
+  // Bụi nền
+  const dustGeo = new THREE.BufferGeometry();
+  const dustPos = new Float32Array(600 * 3);
+  for (let i = 0; i < dustPos.length; i++) dustPos[i] = (Math.random() - 0.5) * 24;
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x9fc8ff, size: 0.03, transparent: true, opacity: 0.5 }));
+  scene.add(dust);
+
+  // ---------- Kịch bản 5 cảnh ----------
+  const S = [
+    { bg: 0x0b1e33, cam: [0, 0.5, 8.0],   look: [0, -0.2, 0],   decay: 0, scan: 0, heal: 0 },
+    { bg: 0x2a1016, cam: [-2.6, 1.0, 6.2], look: [0.6, 0.0, 0], decay: 1, scan: 0, heal: 0 },
+    { bg: 0x07253c, cam: [2.4, 0.5, 6.6],  look: [-0.8, -0.1, 0], decay: 1, scan: 1, heal: 0 },
+    { bg: 0x0a2e2c, cam: [-2.0, 0.7, 6.8], look: [0.8, -0.1, 0], decay: 0, scan: 0, heal: 1 },
+    { bg: 0x061a26, cam: [0, 0.6, 14.0],   look: [0, -1.75, 0],  decay: 0, scan: 0, heal: 1 }
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+  const cA = new THREE.Color(), cB = new THREE.Color(), bg = new THREE.Color();
+  const white = new THREE.Color(0xffffff), stained = new THREE.Color(0xd9c58f);
+  const look = new THREE.Vector3();
+
+  let target = 0, progress = 0;
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    target = max > 0 ? (scrollY / max) * (S.length - 1) : 0;
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    // Màn hình hẹp: lùi camera để thấy trọn chiếc răng
+    camera.fov = camera.aspect < 0.8 ? 55 : 40;
+    camera.updateProjectionMatrix();
+    onScroll();
+  }
+  addEventListener("resize", resize); resize();
+
+  // Chương hiện tại
+  const dots = [...document.querySelectorAll("nav.dots a")];
+  const chapter = document.getElementById("chapter");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("visible");
+      const i = +e.target.id.slice(1) - 1;
+      dots.forEach((d, j) => d.classList.toggle("on", j === i));
+      chapter.textContent = `Chương ${i + 1} / 5`;
+    }
+  }), { threshold: 0.45 });
+  document.querySelectorAll("section").forEach(s => io.observe(s));
+
+  const clock = new THREE.Clock();
+  function frame() {
+    const t = clock.getElapsedTime();
+    progress += (target - progress) * (reduce ? 1 : 0.07);
+
+    const i = Math.min(Math.floor(progress), S.length - 2);
+    const k = ease(Math.min(Math.max(progress - i, 0), 1));
+    const a = S[i], b = S[i + 1];
+    const decay = lerp(a.decay, b.decay, k);
+    const scan = lerp(a.scan, b.scan, k);
+    const heal = lerp(a.heal, b.heal, k);
+
+    // Nền + sương
+    bg.copy(cA.set(a.bg)).lerp(cB.set(b.bg), k);
+    renderer.setClearColor(bg); scene.fog.color.copy(bg);
+
+    // Camera
+    camera.position.set(lerp(a.cam[0], b.cam[0], k), lerp(a.cam[1], b.cam[1], k), lerp(a.cam[2], b.cam[2], k));
+    look.set(lerp(a.look[0], b.look[0], k), lerp(a.look[1], b.look[1], k), lerp(a.look[2], b.look[2], k));
+    camera.lookAt(look);
+
+    // Răng
+    const spin = reduce ? 0.05 : 0.25;
+    tooth.rotation.y = t * spin + progress * 1.2;
+    tooth.position.y = 0.15 + Math.sin(t * 1.2) * 0.06 * (1 - decay * 0.5);
+    toothMat.color.copy(white).lerp(stained, decay * 0.75);
+    toothMat.roughness = lerp(0.35, 0.75, decay) - heal * 0.2;
+    toothMat.emissive.setRGB(heal * 0.06, heal * 0.12, heal * 0.11);
+    cavities.forEach((c, j) => c.scale.setScalar(Math.max(0.001, decay * (0.8 + 0.2 * Math.sin(t * 2 + j)))));
+    dangerLight.intensity = decay * (1 - scan) * (1.5 + Math.sin(t * 4) * 0.4);
+
+    // Vi khuẩn: tụ lại khi sâu, bị đẩy ra khi quét, biến mất khi lành
+    const show = decay * (1 - heal);
+    bacteria.forEach(bc => {
+      const u = bc.userData;
+      const ang = u.phase + t * u.speed;
+      const r = u.r + scan * 2.2;
+      bc.position.set(Math.cos(ang) * r, u.y + Math.sin(t * 1.5 + u.wobble) * 0.15, Math.sin(ang) * r);
+      bc.rotation.set(t * u.speed, t, 0);
+      bc.scale.setScalar(Math.max(0.001, show * (1 - scan * 0.6)));
+    });
+
+    // Vòng quét
+    const sy = Math.sin(t * 1.6) * 1.7;
+    ring.position.y = sy; ringGlow.position.y = sy;
+    ring.material.opacity = scan;
+    ringGlow.material.opacity = scan * 0.18;
+    scanLight.position.set(0, sy, 1.2);
+    scanLight.intensity = scan * 2.2;
+
+    // Lấp lánh
+    sparkles.forEach(s => {
+      const tw = 0.5 + 0.5 * Math.sin(t * 3 + s.userData.phase);
+      s.material.opacity = heal * tw;
+      s.rotation.y = t * 2;
+      s.scale.setScalar(0.6 + tw * 0.8);
+    });
+
+    dust.rotation.y = t * 0.02;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
