@@ -6,8 +6,9 @@ export const designResources = [
   {
     name: "MotionSites",
     url: "https://motionsites.ai",
-    category: "inspiration",
-    description: "Mẫu website có hiệu ứng chuyển động.",
+    category: "prompt",
+    description:
+      "Thư viện prompt thiết kế website 3D với các chuyển động kiểu điện ảnh bằng Claude Code hoặc Codex.",
   },
   {
     name: "CTA Gallery",
