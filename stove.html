@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyên sâu · Bếp không khói TLUD</title><link rel="stylesheet" href="assets/deep.css"></head>
+<body>
+<div class="top"><a href="index.html">← Tổng quan</a> · <a href="incinerator.html">Đốt rác →</a></div>
+<header><h1>1. Bếp không khói: khí hóa TLUD và bếp rocket</h1>
+<p class="lead">Khói sinh ra khi khí và hạt bồ hóng thoát ra mà chưa cháy hết. Bếp TLUD tách việc "nhiệt phân" và "đốt khí" thành hai bước có kiểm soát gió, nên ngọn lửa gần như không khói.</p></header>
+<main>
+
+<h2>Mô phỏng mặt cắt TLUD</h2>
+<figure class="fig">
+<svg viewBox="0 0 760 470" role="img" aria-label="Mặt cắt bếp TLUD">
+  <defs>
+    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4aa3ff"/><stop offset=".25" stop-color="#ffb52e"/><stop offset="1" stop-color="#ff6a1a" stop-opacity=".85"/></linearGradient>
+    <marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fb0"/></marker>
+    <marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4472b"/></marker>
+  </defs>
+  <!-- ground -->
+  <rect x="140" y="418" width="320" height="8" fill="#9b9484"/>
+  <!-- feet -->
+  <rect x="195" y="402" width="14" height="16" fill="#555"/><rect x="391" y="402" width="14" height="16" fill="#555"/>
+  <!-- outer can -->
+  <rect x="190" y="150" width="220" height="252" fill="#e8e4da" stroke="#555" stroke-width="3"/>
+  <!-- inner can -->
+  <rect x="222" y="130" width="156" height="250" fill="#fff" stroke="#333" stroke-width="3"/>
+  <!-- fuel layers -->
+  <rect id="fuel" x="225" y="140" width="150" height="238" fill="#b88a4a"/>
+  <rect id="char" x="225" y="140" width="150" height="0" fill="#2b2b2b"/>
+  <rect id="front" x="225" y="140" width="150" height="14" fill="#ff7a18" opacity=".8"/>
+  <!-- grain texture -->
+  <g id="grains" fill="#8c6a32" opacity=".5"></g>
+  <!-- pot -->
+  <path d="M190 58 h220 v44 q0 10 -10 10 h-200 q-10 0 -10 -10z" fill="#9aa5b1" stroke="#444" stroke-width="3"/>
+  <rect x="200" y="62" width="200" height="14" fill="#6aa3d8" opacity=".6"/>
+  <text x="206" y="100" font-size="12" fill="#222">nồi</text>
+  <!-- flame -->
+  <g id="flameG">
+    <path class="fl" d="M250 128 q-10 -26 4 -40 q6 18 14 4 q10 18 -2 36z" fill="url(#gFlame)"/>
+    <path class="fl b" d="M290 128 q-12 -34 6 -52 q8 22 16 6 q12 22 -4 46z" fill="url(#gFlame)"/>
+    <path class="fl" d="M335 128 q-10 -26 4 -40 q6 18 14 4 q10 18 -2 36z" fill="url(#gFlame)"/>
+  </g>
+  <!-- secondary air holes + gap path -->
+  <g stroke="#2a6fb0" stroke-width="2.5" fill="none" marker-end="url(#ar)">
+    <path class="flow" d="M170 392 H200 V150" marker-end="none"/>
+    <path class="flow" d="M430 392 H400 V150" marker-end="none"/>
+    <path d="M206 150 Q206 134 238 134" />
+    <path d="M394 150 Q394 134 362 134" />
+  </g>
+  <!-- primary air -->
+  <g stroke="#2a6fb0" stroke-width="2.5" marker-end="url(#ar)">
+    <path class="flow" d="M265 440 V384" marker-end="none"/><path class="flow" d="M300 440 V384" marker-end="none"/><path class="flow" d="M335 440 V384" marker-end="none"/>
+    <path d="M265 410 V386"/><path d="M300 410 V386"/><path d="M335 410 V386"/>
+  </g>
+  <rect x="222" y="378" width="156" height="6" fill="#444"/>
+  <!-- pyrolysis gas arrows -->
+  <g id="gasArr" stroke="#b4472b" stroke-width="2" fill="none" marker-end="url(#ar2)">
+    <path d="M250 180 V150"/><path d="M300 180 V150"/><path d="M350 180 V150"/>
+  </g>
+  <!-- labels -->
+  <g font-size="13" fill="#222">
+    <line x1="410" y1="95" x2="470" y2="95" stroke="#888"/><text x="476" y="99"><tspan font-weight="700">Ngọn lửa khí</tspan> (≈ 800–1000 °C)</text>
+    <line x1="378" y1="136" x2="470" y2="140" stroke="#888"/><text x="476" y="144"><tspan font-weight="700">Gió thứ cấp</tspan> qua lỗ nhỏ trên miệng</text>
+    <line x1="378" y1="200" x2="470" y2="200" stroke="#888"/><text x="476" y="204"><tspan font-weight="700">Lớp than</tspan> (đã nhiệt phân xong)</text>
+    <line x1="378" y1="270" x2="470" y2="270" stroke="#888"/><text x="476" y="274"><tspan font-weight="700">Nhiên liệu tươi</tspan> (chưa nóng)</text>
+    <line x1="410" y1="330" x2="470" y2="330" stroke="#888"/><text x="476" y="334"><tspan font-weight="700">Khe gió</tspan>: gió thứ cấp được hâm nóng</text>
+    <line x1="340" y1="440" x2="470" y2="440" stroke="#888"/><text x="476" y="444"><tspan font-weight="700">Gió sơ cấp</tspan> (lỗ đáy, chỉnh bằng nắp trượt)</text>
+    <text x="476" y="228" font-size="12" fill="#b4472b">↑ mũi tên đỏ: khí nhiệt phân bay lên</text>
+  </g>
+  <text id="frontLbl" x="232" y="170" font-size="11" fill="#fff" font-weight="700">nhiệt phân ~ 450–600 °C</text>
+</svg>
+<div class="ctl"><label>Tiến trình mẻ cháy: <output id="tv">0%</output><input id="t" type="range" min="0" max="100" value="0"></label></div>
+<div class="readout" id="ro"></div>
+<figcaption>Kéo thanh trượt để xem vùng nhiệt phân đi từ trên xuống. Đường xanh chuyển động là luồng gió đi vào; mũi tên đỏ là khí cháy được từ nhiên liệu.</figcaption>
+</figure>
+
+<h2>Nguyên lý bốn bước</h2>
+<table>
+<tr><th>Bước</th><th>Điều xảy ra</th><th>Nhiệt độ</th><th>Điều kiện</th></tr>
+<tr><td>1. Sấy</td><td>Nước trong nhiên liệu bay hơi</td><td>&lt; 150 °C</td><td>Nhiên liệu khô &lt; 15% ẩm, nếu ẩm sẽ thấy khói trắng và bếp yếu</td></tr>
+<tr><td>2. Nhiệt phân</td><td>Nhiên liệu phân hủy thành khí cháy (CO, H₂, CH₄, hơi hắc ín) và than</td><td>250–600 °C</td><td>Thiếu gió ở vùng này (gió sơ cấp nhỏ) để than không cháy hết</td></tr>
+<tr><td>3. Đốt khí</td><td>Khí gặp gió thứ cấp trên miệng bếp và cháy hết</td><td>800–1000 °C</td><td>Gió thứ cấp phải đủ và trộn tốt, khe hẹp giữa nồi và miệng bếp giữ nhiệt</td></tr>
+<tr><td>4. Còn than</td><td>Lớp than ở đáy, lấy ra làm than sinh học</td><td>–</td><td>Tắt bằng cách đậy kín, không dội nước thẳng vào bếp nóng</td></tr>
+</table>
+
+<h2>Thông số thiết kế chi tiết</h2>
+<table>
+<tr><th>Thông số</th><th>Giá trị khởi đầu</th><th>Ảnh hưởng nếu sai</th></tr>
+<tr><td>Đường kính buồng nhiên liệu</td><td>100–150 mm (tính theo công suất ở trang tổng quan)</td><td>Quá lớn: mất nhiều nhiên liệu, khó duy trì. Quá nhỏ: cháy nhanh, nóng gắt</td></tr>
+<tr><td>Chiều cao cột nhiên liệu</td><td>250–400 mm</td><td>Cột thấp: thời gian cháy ngắn. Cột cao quá: nạp nặng, khó nhóm</td></tr>
+<tr><td>Gió sơ cấp</td><td>5–8% tiết diện buồng, có nắp trượt</td><td>Quá lớn: than cháy hết, ít than. Quá nhỏ: lửa tắt, nhiều khói</td></tr>
+<tr><td>Gió thứ cấp</td><td>6–10% tiết diện, nhiều lỗ Ø 4–6 mm đều quanh miệng</td><td>Thiếu: ngọn lửa vàng, khói đen. Thừa: ngọn lửa bị thổi nguội</td></tr>
+<tr><td>Khe nồi–miệng bếp</td><td>8–12 mm</td><td>Quá rộng: nhiệt thoát nhanh. Quá hẹp: bí khí thải, lửa lùi</td></tr>
+<tr><td>Chiều cao từ miệng đến đáy nồi</td><td>30–50 mm</td><td>Thấp quá: dập lửa. Cao quá: giảm hiệu suất</td></tr>
+</table>
+<p class="small">Đây là điểm khởi đầu, bếp thật luôn cần chỉnh theo nhiên liệu cụ thể. Trấu rời cháy khác hoàn toàn với viên nén: trấu cần gió sơ cấp nhỏ và cột thấp hơn.</p>
+
+<h2>Bếp rocket (phương án thứ hai)</h2>
+<figure class="fig">
+<svg viewBox="0 0 760 330" role="img" aria-label="Mặt cắt bếp rocket">
+  <rect x="90" y="270" width="520" height="10" fill="#9b9484"/>
+  <!-- insulation body -->
+  <rect x="120" y="120" width="360" height="150" fill="#e9dcc0" stroke="#555" stroke-width="3"/>
+  <text x="150" y="255" font-size="12" fill="#6b5a35">lớp cách nhiệt: tro/trấu/đất sét + trấu</text>
+  <!-- feed tube (horizontal) -->
+  <rect x="120" y="210" width="190" height="46" fill="#fff" stroke="#333" stroke-width="3"/>
+  <!-- riser -->
+  <rect x="310" y="120" width="60" height="136" fill="#fff" stroke="#333" stroke-width="3"/>
+  <rect x="310" y="210" width="60" height="46" fill="#fff" stroke="#333" stroke-width="3"/>
+  <!-- fuel sticks -->
+  <g stroke="#8c6a32" stroke-width="7" stroke-linecap="round"><line x1="130" y1="236" x2="250" y2="228"/><line x1="130" y1="246" x2="250" y2="240"/></g>
+  <!-- fire -->
+  <path class="fl" d="M258 250 q-14 -30 4 -46 q10 22 22 4 q14 26 -4 42z" fill="url(#g2)"/>
+  <defs><linearGradient id="g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient></defs>
+  <path class="fl b" d="M326 230 q-10 -40 6 -90 q10 40 22 0 q10 60 -6 90z" fill="url(#g2)"/>
+  <!-- pot -->
+  <path d="M260 58 h150 v50 q0 8 -8 8 h-134 q-8 0 -8 -8z" fill="#9aa5b1" stroke="#444" stroke-width="3"/>
+  <text x="335" y="90" font-size="12" text-anchor="middle">nồi</text>
+  <!-- air in -->
+  <g stroke="#2a6fb0" stroke-width="3" fill="none"><path class="flow" d="M60 233 H200"/><path d="M190 233 H202" marker-end="url(#ar)"/></g>
+  <g stroke="#b4472b" stroke-width="3" fill="none"><path class="flow" d="M340 118 V86" /></g>
+  <g font-size="13" fill="#222">
+    <text x="500" y="150"><tspan font-weight="700">Ống khói (riser)</tspan> hút gió mạnh</text><line x1="370" y1="150" x2="495" y2="146" stroke="#888"/>
+    <text x="500" y="230"><tspan font-weight="700">Buồng cháy ngang</tspan>, củi đẩy dần vào</text><line x1="310" y1="232" x2="495" y2="226" stroke="#888"/>
+    <text x="500" y="195"><tspan font-weight="700">Cách nhiệt</tspan> giữ nhiệt cho khí cháy</text><line x1="480" y1="195" x2="495" y2="191" stroke="#888"/>
+    <text x="28" y="222" fill="#2a6fb0">gió</text>
+  </g>
+</svg>
+<figcaption>Bếp rocket dùng củi cành nhỏ, không gom than. Quy tắc tỉ lệ: tiết diện ống nạp = buồng cháy = ống khói; khe nồi cùng cỡ tiết diện đó để khí thoát đều.</figcaption>
+</figure>
+<table>
+<tr><th>Tiêu chí</th><th>TLUD</th><th>Rocket</th><th>Bếp ba chân</th></tr>
+<tr><td>Khói</td><td>Rất thấp</td><td>Thấp khi củi khô</td><td>Cao</td></tr>
+<tr><td>Nhiên liệu</td><td>Trấu, viên nén, mảnh gỗ, lõi ngô</td><td>Củi cành, que nhỏ</td><td>Mọi loại</td></tr>
+<tr><td>Ra than</td><td>Có (15–25%)</td><td>Không</td><td>Không</td></tr>
+<tr><td>Nạp thêm giữa chừng</td><td>Không, phải tắt rồi nạp mẻ mới</td><td>Có, đẩy củi vào</td><td>Có</td></tr>
+<tr><td>Độ khó chế tạo</td><td>Trung bình</td><td>Dễ–trung bình</td><td>Dễ</td></tr>
+</table>
+
+<h2>Chế tạo TLUD từ vật liệu tái sử dụng</h2>
+<table>
+<tr><th>Vật liệu</th><th>Quy cách</th></tr>
+<tr><td>Lon trong</td><td>Ống/lon thép Ø 120–140 mm, cao 300 mm, thành ≥ 0,8 mm</td></tr>
+<tr><td>Lon ngoài</td><td>Ống/lon thép Ø 170–190 mm, cao 280 mm (khe 25–30 mm)</td></tr>
+<tr><td>Tấm đáy</td><td>Thép tấm 2 mm, có lỗ gió sơ cấp</td></tr>
+<tr><td>Vòng đỡ nồi</td><td>3 chấu thép hoặc vòng thép, cao khe 8–12 mm</td></tr>
+<tr><td>Chân + tay xách</td><td>Thép Ø 8, cách đất 50–80 mm, tay cầm có vỏ cách nhiệt</td></tr>
+</table>
+<ol>
+<li>Cắt lon trong và lon ngoài, mài sạch cạnh sắc.</li>
+<li>Khoan lỗ gió sơ cấp ở đáy lon trong và đáy lon ngoài (cùng vị trí để nối thông).</li>
+<li>Khoan 12–16 lỗ gió thứ cấp Ø 5 mm thành một vòng cách mép trên lon trong 10–15 mm.</li>
+<li>Lồng lon trong vào lon ngoài, bít đáy khe bằng tấm đáy có lỗ để gió đi vào khe, bít trên miệng khe để gió chỉ thoát ra qua lỗ thứ cấp.</li>
+<li>Gắn nắp trượt điều chỉnh gió sơ cấp, gắn chân, vòng đỡ nồi.</li>
+<li>Chạy thử ngoài trời với nước, chỉnh lỗ gió từng bước.</li>
+</ol>
+
+<h2>Thử nghiệm đun nước và tính hiệu suất</h2>
+<div class="calc">
+<div class="row">
+<label>Nước (kg)<input id="e_w" type="number" value="2" step="0.5"></label>
+<label>Nhiệt độ đầu (°C)<input id="e_t0" type="number" value="25"></label>
+<label>Nhiệt độ cuối (°C)<input id="e_t1" type="number" value="95"></label>
+<label>Nhiên liệu đã cháy (g)<input id="e_f" type="number" value="150"></label>
+<label>Nhiệt trị (MJ/kg)<input id="e_h" type="number" value="15.5" step="0.5"></label>
+</div>
+<div class="readout" id="e_out"></div>
+<p class="small">η = m·c·ΔT ÷ (m<sub>nhiên liệu</sub> × nhiệt trị). Bếp ba chân thường 10–15%, TLUD/rocket tốt đạt 25–35%. Nên trừ phần than còn lại khi tính nhiên liệu đã cháy.</p>
+</div>
+
+<h2>Xử lý sự cố</h2>
+<table>
+<tr><th>Triệu chứng</th><th>Nguyên nhân thường gặp</th><th>Cách chỉnh</th></tr>
+<tr><td>Khói trắng, mùi hăng</td><td>Nhiên liệu ẩm</td><td>Phơi hoặc sấy khô &lt; 15%</td></tr>
+<tr><td>Khói đen khi đã lên lửa</td><td>Thiếu gió thứ cấp hoặc khe nồi quá hẹp</td><td>Khoan thêm lỗ thứ cấp, nâng nồi</td></tr>
+<tr><td>Lửa tắt giữa chừng</td><td>Gió sơ cấp quá nhỏ, nhiên liệu nén quá chặt (trấu mịn)</td><td>Mở thêm gió sơ cấp, trộn nhiên liệu hạt lớn hơn</td></tr>
+<tr><td>Cháy quá nhanh, ít than</td><td>Gió sơ cấp quá lớn</td><td>Thu nhỏ lỗ sơ cấp</td></tr>
+<tr><td>Ngọn lửa phun ngang, nóng gắt</td><td>Buồng quá nhỏ so với gió</td><td>Giảm gió hoặc đổi buồng lớn hơn</td></tr>
+</table>
+
+<div class="box red"><strong>An toàn</strong>Không dùng trong phòng kín (CO vẫn sinh ra). Không nhóm lửa bằng xăng hay dầu hỏa. Mang găng cách nhiệt khi lấy than; đặt bếp trên nền không cháy, cách vật dễ cháy ≥ 1 m.</div>
+</main>
+<footer>Số liệu thiết kế là điểm khởi đầu, hãy thử từng bước và ghi lại kết quả. <a href="index.html">Về trang tổng quan</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d});
+// texture of grains
+let g='';for(let i=0;i<70;i++){const x=234+Math.random()*132,y=146+Math.random()*226;g+=`<ellipse cx="${x}" cy="${y}" rx="4" ry="2" transform="rotate(${Math.random()*180} ${x} ${y})"/>`}
+$('grains').innerHTML=g;
+function upd(){
+  const p=+$('t').value/100; $('tv').textContent=Math.round(p*100)+'%';
+  const top=140,bot=378,H=bot-top;
+  const yf=top+p*H;               // vị trí mặt cháy
+  const charTop=top+(yf-top)*0.55; // than co lại
+  $('fuel').setAttribute('y',yf);$('fuel').setAttribute('height',Math.max(0,bot-yf));
+  $('char').setAttribute('y',charTop);$('char').setAttribute('height',Math.max(0,yf-charTop));
+  $('front').setAttribute('y',Math.min(yf,bot-14));
+  $('frontLbl').setAttribute('y',Math.min(yf+28,bot-18));
+  $('frontLbl').style.opacity=p<0.97?1:0;
+  const gas=document.querySelectorAll('#gasArr path');
+  [250,300,350].forEach((x,i)=>{gas[i].setAttribute('d',`M${x} ${Math.max(charTop+10,yf-4)} V${Math.max(charTop-2,130)+0}`)});
+  $('gasArr').style.opacity=p<0.97?1:0;
+  $('flameG').style.opacity=p<0.97?1:Math.max(0,1-(p-0.97)*33);
+  const remain=Math.round(45*(1-p));
+  $('ro').innerHTML=`<div>Thời gian còn lại<b>${remain} phút</b></div><div>Than đã tạo<b>${f(p*20,1)} % khối lượng</b></div><div>Giai đoạn<b>${p<0.03?'Nhóm lửa':p<0.97?'Khí hóa ổn định':'Hết khí, còn than'}</b></div><div>Khói<b>${p<0.03?'Có một ít':p<0.97?'Rất ít':'Không'}</b></div>`;
+}
+$('t').oninput=upd;upd();
+function eff(){const m=+$('e_w').value,a=+$('e_t0').value,b=+$('e_t1').value,fu=+$('e_f').value/1000,h=+$('e_h').value;
+ const q=m*4.18*(b-a)/1000, e=fu*h;
+ $('e_out').innerHTML=`<div>Nhiệt vào nước<b>${f(q*1000,0)} kJ</b></div><div>Nhiệt trong nhiên liệu<b>${f(e*1000,0)} kJ</b></div><div>Hiệu suất η<b>${f(q/e*100,1)} %</b></div>`;}
+['e_w','e_t0','e_t1','e_f','e_h'].forEach(i=>$(i).oninput=eff);eff();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

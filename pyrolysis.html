@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyên sâu · Nhiệt phân nhựa thành dầu</title><link rel="stylesheet" href="assets/deep.css"></head>
+<body>
+<div class="top"><a href="index.html">← Tổng quan</a> · <a href="biochar.html">← Than sinh học</a> · <a href="chili.html">Tương ớt →</a></div>
+<header><h1>4. Tách nhựa ra dầu bằng nhiệt phân</h1>
+<p class="lead">Đun nhựa PE, PP, PS trong môi trường gần như không oxy ở khoảng 400–500 °C: chuỗi polyme bị bẻ gãy thành hơi hydrocacbon, ngưng lại thành dầu; phần khí không ngưng được đốt lại để cấp nhiệt.</p></header>
+<main>
+
+<div class="box red"><strong>Chỉ ở quy mô thí nghiệm, ngoài trời, có người có chuyên môn</strong>Thiết bị nhiệt phân tự chế gây cháy nổ và ngộ độc nhiều hơn người ta nghĩ. Đây là mô hình học tập và phác thảo thiết kế. Trước khi chế tạo thật, tìm tư vấn kỹ thuật, kiểm tra quy định môi trường và phòng cháy tại địa phương, và nếu làm tiếp thì làm ở quy mô vài kg.</div>
+
+<h2>Mô phỏng quy trình thiết bị</h2>
+<figure class="fig">
+<svg viewBox="0 0 840 450" role="img" aria-label="Sơ đồ thiết bị nhiệt phân">
+ <defs>
+  <linearGradient id="gF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4aa3ff"/><stop offset=".3" stop-color="#ffc13a"/><stop offset="1" stop-color="#ff6a1a" stop-opacity=".85"/></linearGradient>
+  <marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  <clipPath id="rc"><rect x="100" y="150" width="170" height="150" rx="12"/></clipPath>
+  <clipPath id="oc"><rect x="500" y="260" width="70" height="90" rx="6"/></clipPath>
+ </defs>
+ <rect x="20" y="395" width="720" height="8" fill="#9b9484"/>
+ <!-- furnace -->
+ <rect x="70" y="300" width="230" height="95" fill="#d7d2c4" stroke="#555" stroke-width="3"/>
+ <text x="185" y="388" font-size="11" text-anchor="middle" fill="#555">lò gia nhiệt (xây gạch)</text>
+ <g id="fireG"><path class="fl" d="M120 345 q-10 -24 4 -36 q6 14 12 2 q8 14 -2 34z" fill="url(#gF)"/><path class="fl b" d="M170 345 q-10 -30 6 -44 q8 18 16 2 q8 18 -4 42z" fill="url(#gF)"/><path class="fl" d="M225 345 q-10 -24 4 -36 q6 14 12 2 q8 14 -2 34z" fill="url(#gF)"/></g>
+ <!-- reactor -->
+ <rect x="100" y="150" width="170" height="150" rx="12" fill="#fff" stroke="#333" stroke-width="4"/>
+ <g clip-path="url(#rc)">
+  <rect id="solid" x="100" y="210" width="170" height="90" fill="#cfd9e8"/>
+  <rect id="melt" x="100" y="300" width="170" height="0" fill="#c9a24a"/>
+  <rect id="coke" x="100" y="296" width="170" height="0" fill="#222"/>
+  <g id="chips" fill="#9db3d1" opacity=".9"></g>
+ </g>
+ <rect x="100" y="150" width="170" height="150" rx="12" fill="none" stroke="#333" stroke-width="4"/>
+ <text x="158" y="174" font-size="12" text-anchor="middle" fill="#222">Lò phản ứng</text>
+ <!-- hopper -->
+ <path d="M140 80 h90 l-20 40 h-50z" fill="#e8e4da" stroke="#444" stroke-width="3"/><rect x="170" y="120" width="30" height="30" fill="#aaa" stroke="#444"/>
+ <text x="185" y="72" font-size="12" text-anchor="middle">phễu nạp + van khóa</text>
+ <!-- instruments -->
+ <circle cx="130" cy="130" r="14" fill="#fff" stroke="#333" stroke-width="2"/><text x="130" y="134" font-size="9" text-anchor="middle">P</text><line x1="130" y1="144" x2="130" y2="152" stroke="#333" stroke-width="2"/>
+ <rect x="244" y="118" width="22" height="32" fill="#e07" opacity=".15"/>
+ <text x="236" y="112" font-size="11" fill="#c0452b">van xả áp</text>
+ <path d="M255 150 V128" stroke="#c0452b" stroke-width="3"/><path d="M247 128 h16 l-8 -12z" fill="#c0452b"/>
+ <g><rect x="215" y="166" width="6" height="40" fill="#fff" stroke="#333"/><rect id="th" x="216" y="196" width="4" height="10" fill="#d33"/></g>
+ <text x="228" y="188" font-size="11" fill="#333" id="tTxt"></text>
+ <!-- vapor line to wax trap & condenser -->
+ <path class="flow" id="vap" d="M270 175 H310 V120 H370" fill="none" stroke="#b4472b" stroke-width="4"/>
+ <rect x="300" y="190" width="16" height="30" fill="#ddd" stroke="#333"/><text x="320" y="210" font-size="11">bẫy sáp</text>
+ <path d="M308 120 V190" stroke="#b4472b" stroke-width="2" stroke-dasharray="3 3"/>
+ <!-- condenser -->
+ <rect x="370" y="90" width="150" height="80" rx="6" fill="#dff0fb" stroke="#2a6fb0" stroke-width="3"/>
+ <path d="M385 110 h110 v20 h-110 v20 h110" fill="none" stroke="#b4472b" stroke-width="3"/>
+ <text x="445" y="84" font-size="12" text-anchor="middle">Bình ngưng (nước làm mát)</text>
+ <g stroke="#2a6fb0" stroke-width="3"><path class="flow" d="M370 160 H340"/><path class="flow" d="M520 100 H545"/></g>
+ <text x="366" y="182" font-size="10" fill="#2a6fb0" text-anchor="end">nước vào</text><text x="548" y="104" font-size="10" fill="#2a6fb0">nước ra</text>
+ <!-- liquid line -->
+ <path class="flow" d="M495 170 V215 H535 V258" fill="none" stroke="#c98b1a" stroke-width="4"/>
+ <!-- oil tank -->
+ <rect x="500" y="260" width="70" height="90" rx="6" fill="#fff" stroke="#333" stroke-width="3"/>
+ <g clip-path="url(#oc)"><rect id="oil" x="500" y="350" width="70" height="0" fill="#c98b1a" opacity=".9"/></g>
+ <rect x="500" y="260" width="70" height="90" rx="6" fill="none" stroke="#333" stroke-width="3"/>
+ <text x="535" y="372" font-size="12" text-anchor="middle">bình chứa dầu</text>
+ <!-- gas line to water seal -->
+ <path class="flow" id="gasl" d="M520 130 H620 V230" fill="none" stroke="#6a8a3a" stroke-width="3"/>
+ <rect x="590" y="230" width="60" height="70" rx="5" fill="#dff0fb" stroke="#2a6fb0" stroke-width="3"/>
+ <rect x="590" y="262" width="60" height="38" fill="#9fcdf0" opacity=".8"/>
+ <circle class="bub" cx="610" cy="285" r="3" fill="#fff"/><circle class="bub d1" cx="625" cy="288" r="3" fill="#fff"/><circle class="bub d2" cx="640" cy="284" r="3" fill="#fff"/>
+ <text x="660" y="262" font-size="12">bẫy nước,</text><text x="660" y="278" font-size="12">chống cháy ngược</text>
+ <!-- return gas line to burner -->
+ <path class="flow" id="ret" d="M620 300 V420 H185 V345" fill="none" stroke="#6a8a3a" stroke-width="3"/>
+ <text x="400" y="436" font-size="12" fill="#4a6a2a" text-anchor="middle">khí không ngưng được dẫn về mỏ đốt cấp nhiệt</text>
+ <!-- labels -->
+ <g font-size="12" fill="#222">
+  <text x="6" y="232" font-size="11">nhựa PE/PP/PS</text><text x="6" y="246" font-size="11">cắt nhỏ, khô</text>
+ </g>
+</svg>
+<div class="ctl"><label>Nhiệt độ lò phản ứng: <output id="tv">25 °C</output><input id="T" type="range" min="25" max="550" step="5" value="25"></label></div>
+<div class="readout" id="ro"></div>
+<figcaption>Kéo nhiệt độ từ 25 lên 550 °C để xem nhựa mềm ra, nóng chảy, bị cracking thành hơi, ngưng thành dầu; trên 500 °C sản phẩm chuyển sang nhiều khí và cốc hơn. Đường xanh lá là khí chưa ngưng.</figcaption>
+</figure>
+
+<h2>Các giai đoạn theo nhiệt độ</h2>
+<table>
+<tr><th>Nhiệt độ</th><th>Hiện tượng</th><th>Lưu ý vận hành</th></tr>
+<tr><td>&lt; 100 °C</td><td>Bay hơi nước, hơi ẩm</td><td>Nhựa ẩm làm ra nhiều nước trong dầu, nên sấy trước</td></tr>
+<tr><td>110–170 °C</td><td>PE chảy ~110–135, PP ~160–170; PS mềm ở ~100 rồi chảy dần</td><td>Nhựa chảy bám thành lò, khuấy hoặc dùng lò có cánh gạt</td></tr>
+<tr><td>250–350 °C</td><td>Bắt đầu cracking, hơi sáp và hydrocacbon nặng</td><td>Dễ tắc ống ngưng bằng sáp, nên cách nhiệt và để ống dốc</td></tr>
+<tr><td>400–500 °C</td><td>Cracking mạnh, hơi hydrocacbon C₅–C₂₅ nhiều nhất</td><td>Giữ ổn định, nâng nhiệt 5–10 °C/phút, đây là vùng chính</td></tr>
+<tr><td>&gt; 500 °C</td><td>Nhiều khí nhẹ và cốc hơn, ít dầu hơn</td><td>Không cần nâng cao hơn; tốn nhiên liệu, ăn mòn thép</td></tr>
+</table>
+
+<h2>Chọn đúng nhựa</h2>
+<table>
+<tr><th>Nhựa</th><th>Nhận biết</th><th>Dùng?</th><th>Dầu ước tính</th><th>Lưu ý</th></tr>
+<tr><td>PE (HDPE, LDPE)</td><td>Túi, màng bọc, chai sữa, can nhựa. Ký hiệu 2, 4</td><td>Có</td><td>70–80%</td><td>Nhiều sáp, nhiệt độ ngưng phải đủ nóng</td></tr>
+<tr><td>PP</td><td>Hộp thực phẩm, nắp, thùng. Ký hiệu 5</td><td>Có</td><td>65–75%</td><td>Dầu nhẹ hơn PE</td></tr>
+<tr><td>PS (xốp)</td><td>Hộp xốp, ly xốp. Ký hiệu 6</td><td>Có</td><td>70–85%</td><td>Dầu giàu styrene, mùi nồng, độc hơn</td></tr>
+<tr><td>PVC</td><td>Ống nước, màng bọc cứng. Ký hiệu 3</td><td><b>Không</b></td><td>–</td><td>Sinh HCl, ăn mòn lò, tạo dầu chứa clo độc</td></tr>
+<tr><td>PET</td><td>Chai nước. Ký hiệu 1</td><td><b>Không</b></td><td>–</td><td>Tạo axit terephthalic làm tắc ống; tái chế riêng</td></tr>
+<tr><td>Nylon, ABS, bọc giấy nhôm, nhựa có chì/brom</td><td>–</td><td><b>Không</b></td><td>–</td><td>Sinh khí độc (HCN, HBr), dầu bẩn</td></tr>
+</table>
+<p class="small">Thử nhanh phân loại: PE/PP nổi trong nước, PS xốp nổi; PVC, PET chìm. Không đoán mò: không chắc nhựa gì thì loại ra.</p>
+
+<h2>Bộ phận và biện pháp an toàn bắt buộc</h2>
+<table>
+<tr><th>Bộ phận</th><th>Tác dụng</th><th>Không có thì sao</th></tr>
+<tr><td>Van xả áp (cài ≈ 0,3–0,5 bar) + áp kế</td><td>Chống nổ khi ống tắc</td><td>Lò thành quả bom khi tắc</td></tr>
+<tr><td>Cặp nhiệt điện trong lò + trên ống</td><td>Biết nhiệt thật thay vì đoán</td><td>Quá nhiệt, cracking quá mức</td></tr>
+<tr><td>Bẫy nước / van chống cháy ngược</td><td>Ngăn lửa từ mỏ đốt chạy ngược vào hệ thống</td><td>Cháy nổ dây chuyền</td></tr>
+<tr><td>Bẫy sáp, ống dốc liên tục</td><td>Giữ đường hơi thông</td><td>Tắc ống, tăng áp</td></tr>
+<tr><td>Làm mát đủ (nước tuần hoàn)</td><td>Ngưng hơi, tránh thoát hơi nóng</td><td>Hơi dầu thoát ra bốc cháy</td></tr>
+<tr><td>Nền đất sạch, ngoài trời, bình chữa cháy bột/CO₂</td><td>Giảm rủi ro cháy</td><td>–</td></tr>
+<tr><td>Tránh gió, khu vực rào</td><td>Không để người lạ lại gần</td><td>–</td></tr>
+</table>
+<div class="box red"><strong>Tuyệt đối không</strong>Mở nắp lò khi còn nóng (hút không khí vào hơi hydrocacbon sẽ nổ/cháy), đậy kín hệ thống không có đường thoát, đốt khí ngay đầu ống mà không có bẫy chống cháy ngược, hoặc làm trong nhà.</div>
+
+<h2>Quy trình vận hành mẫu (quy mô vài kg)</h2>
+<ol>
+<li><b>Phân loại, rửa, sấy:</b> loại bỏ PVC/PET, tạp chất, nhãn giấy, nước; cắt nhỏ 2–5 cm.</li>
+<li><b>Nạp ≤ 50% thể tích</b> lò, đóng nắp bích, kiểm tra gioăng, thử kín bằng nước xà phòng ở nhiệt độ thường.</li>
+<li><b>Mở nước làm mát</b> và kiểm tra bẫy nước trước khi mồi lửa.</li>
+<li><b>Gia nhiệt từ từ</b> 5–10 °C/phút bằng củi/than ở bước đầu; ghi nhiệt và áp mỗi 5 phút.</li>
+<li><b>Khi có khí ngưng không được</b> (qua bẫy nước thấy sủi bọt), dẫn khí về mỏ đốt, giảm dần củi bên ngoài.</li>
+<li><b>Giữ 400–480 °C</b> đến khi ngừng ra dầu, nước ngưng trong, không còn sủi bọt.</li>
+<li><b>Dừng:</b> tắt lửa, để nguội kín ≤ 60 °C mới mở, tháo cặn than/cốc.</li>
+<li><b>Dầu:</b> để lắng 24 giờ, tách nước, lọc; chứa trong can kim loại hoặc nhựa HDPE chịu xăng, tránh nắng, nối đất.</li>
+</ol>
+
+<h2>Cân bằng vật chất và năng lượng</h2>
+<div class="calc">
+<div class="row">
+<label>Khối lượng nhựa (kg)<input id="p_kg" type="number" value="10" min="1"></label>
+<label>Loại nhựa<select id="p_t"><option value="0.75,0.18">PE</option><option value="0.70,0.20">PP</option><option value="0.78,0.10">PS</option><option value="0.65,0.20">PE/PP lẫn</option></select></label>
+<label>Hiệu suất lò (%)<input id="p_eta" type="number" value="40" min="10" max="80"></label>
+<label>Nhiệt cần để xử lý (MJ/kg)<input id="p_q" type="number" value="2.0" step="0.1"></label>
+</div>
+<div class="readout" id="p_out"></div>
+<p class="small">Nhiệt cần ≈ 1,8–2,5 MJ/kg gồm gia nhiệt tới 450 °C, nóng chảy, cracking. Khí nhiệt phân ≈ 45 MJ/kg. Nếu "tỉ số nhiệt" &gt; 1, khí tự cấp đủ nhiệt sau khi khởi động. Lấy số này làm tham khảo, thiết bị thật tổn thất nhiều.</p>
+</div>
+
+<h2>Chất lượng và cách dùng dầu</h2>
+<table>
+<tr><th>Đặc tính</th><th>Giá trị điển hình</th><th>Hệ quả</th></tr>
+<tr><td>Khối lượng riêng</td><td>0,75–0,85 kg/L</td><td>Nhẹ như dầu diesel hoặc nhẹ hơn</td></tr>
+<tr><td>Nhiệt trị</td><td>~ 40–43 MJ/kg</td><td>Cao hơn gỗ nhiều lần</td></tr>
+<tr><td>Điểm chớp cháy</td><td>Thường &lt; 40 °C (có phân đoạn nhẹ)</td><td>Rất dễ bắt lửa ở nhiệt thường, cất giữ như xăng</td></tr>
+<tr><td>Thành phần</td><td>Hỗn hợp olefin/parafin/thơm, có nước và tạp</td><td>Không giống xăng hay diesel thương phẩm</td></tr>
+<tr><td>Mùi, màu</td><td>Vàng đến nâu sẫm, mùi hắc</td><td>Nhìn chung cần lắng, lọc</td></tr>
+</table>
+<ul>
+<li><b>Có thể:</b> đốt làm nhiên liệu cấp nhiệt trong lò công nghiệp có mỏ đốt phù hợp và xử lý khí thải; làm nhiên liệu mồi cho lò nhiệt phân chính nó.</li>
+<li><b>Chưa nên:</b> đổ vào xe máy, ô tô, máy phát điện (gây hỏng máy, phát thải xấu) nếu chưa chưng cất, xử lý và thử nghiệm bởi cơ sở có chuyên môn.</li>
+<li><b>Không:</b> đốt trong bếp gia đình, chứa trong chai nước, để gần lửa.</li>
+</ul>
+
+<h2>Xử lý sự cố</h2>
+<table>
+<tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Xử lý</th></tr>
+<tr><td>Áp tăng nhanh</td><td>Ống bị tắc sáp/cốc</td><td>Giảm lửa, mở van xả khí, không đứng trước van, vệ sinh sau khi nguội</td></tr>
+<tr><td>Ít dầu, nhiều khí</td><td>Nhiệt quá cao hoặc ngưng chưa đủ</td><td>Giữ ≤ 480 °C, tăng làm mát</td></tr>
+<tr><td>Dầu đục, nhiều nước</td><td>Nhựa ẩm, dòng ngưng nóng</td><td>Sấy nhựa, để lắng tách nước</td></tr>
+<tr><td>Mùi cay nồng, khói trắng ở mỏ đốt</td><td>Có PVC lẫn</td><td>Dừng, để nguội, loại bỏ PVC</td></tr>
+<tr><td>Nhựa dính thành lò, nhiều cốc</td><td>Gia nhiệt cục bộ, thiếu khuấy</td><td>Gia nhiệt đều, nạp ít hơn, thêm cánh gạt</td></tr>
+</table>
+
+<div class="box"><strong>Đừng quên thực tế</strong>Cân bằng kinh tế của nhiệt phân quy mô nhỏ thường không có lợi nếu tính đủ công thu gom, phân loại, an toàn và xử lý khí thải. Lợi ích lớn nhất của mô hình là hiểu quy trình, khảo sát nguyên liệu, và thử nghiệm có kiểm soát, không phải "xưởng sản xuất dầu".</div>
+</main>
+<footer><a href="index.html">Về trang tổng quan</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d});
+let c='';for(let i=0;i<38;i++){const x=108+Math.random()*150,y=216+Math.random()*78;c+=`<rect x="${x}" y="${y}" width="${10+Math.random()*10}" height="${6+Math.random()*6}" rx="2" transform="rotate(${Math.random()*180} ${x} ${y})"/>`}
+$('chips').innerHTML=c;
+function smooth(a,b,x){return Math.min(1,Math.max(0,(x-a)/(b-a)))}
+function upd(){
+  const T=+$('T').value;$('tv').textContent=T+' °C';
+  const melt=smooth(110,170,T), crack=smooth(300,450,T), coke=smooth(470,550,T);
+  // solid -> melt
+  $('chips').style.opacity=1-melt;
+  $('solid').setAttribute('opacity',1-melt*0.9);
+  const mh=melt*(1-crack*0.85)*70; $('melt').setAttribute('y',300-mh);$('melt').setAttribute('height',mh);
+  const ch=coke*14; $('coke').setAttribute('y',300-ch);$('coke').setAttribute('height',ch);
+  const oilH=crack*(1-coke*0.15)*70;$('oil').setAttribute('y',350-oilH);$('oil').setAttribute('height',oilH);
+  const th=Math.max(8,T/550*38);$('th').setAttribute('y',206-th);$('th').setAttribute('height',th);
+  $('tTxt').textContent=T+' °C';
+  $('fireG').style.opacity=T<40?0:Math.min(1,0.4+T/300);
+  const vapOp=crack>0.05?1:0.15;
+  ['vap','gasl','ret'].forEach(i=>$(i).style.opacity=(i==='vap'?(T>250?1:.2):(T>300?1:.15)));
+  let stage,state;
+  if(T<100){stage='Gia nhiệt, sấy';state='Nhựa rắn'}
+  else if(T<170){stage='Nhựa mềm và chảy';state='PE/PP đang chảy'}
+  else if(T<300){stage='Nóng chảy hoàn toàn';state='Chưa ra dầu đáng kể'}
+  else if(T<400){stage='Bắt đầu cracking';state='Hơi sáp, dầu nặng'}
+  else if(T<=500){stage='Cracking chính';state='Ra dầu nhiều nhất'}
+  else{stage='Quá nhiệt';state='Nhiều khí và cốc, ít dầu'}
+  $('ro').innerHTML=`<div>Giai đoạn<b>${stage}</b></div><div>Trạng thái<b>${state}</b></div><div>Dầu tích lũy (so với tối đa)<b>${f(crack*(1-coke*0.15)*100,0)} %</b></div><div>Cảnh báo<b style="color:${T>500||T>=450?'#b4472b':'#2f6b4f'}">${T>500?'Giảm lửa':T>=450?'Giữ ổn định':'Bình thường'}</b></div>`;
+}
+$('T').oninput=upd;upd();
+function calc(){const [o,g]=$('p_t').value.split(',').map(Number),kg=+$('p_kg').value,eta=+$('p_eta').value/100,q=+$('p_q').value;
+ const oil=kg*o,gas=kg*g,res=kg-oil-gas;const heat=kg*q/eta, gasE=gas*45;
+ $('p_out').innerHTML=`<div>Dầu<b>${f(oil,1)} kg ≈ ${f(oil/0.8,1)} L</b></div><div>Khí<b>${f(gas,1)} kg</b></div><div>Cặn/cốc<b>${f(res,1)} kg</b></div><div>Nhiệt cần (nhiên liệu)<b>${f(heat,0)} MJ</b></div><div>Nhiệt trong khí<b>${f(gasE,0)} MJ</b></div><div>Tỉ số nhiệt (khí/cần)<b style="color:${gasE/heat>=1?'#2f6b4f':'#b4472b'}">${f(gasE/heat,2)}</b></div><div>Lò tối thiểu<b>${f(kg/0.9/0.5,0)} lít</b></div>`}
+['p_kg','p_t','p_eta','p_q'].forEach(i=>$(i).oninput=calc);calc();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lời dẫn video đầy đủ</title><link rel="stylesheet" href="assets/deep.css">
+<style>
+.sc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.sc h3{margin:0 0 4px;color:var(--ink)}
+.meta{font-size:.82rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.pill{background:#eaf3ee;border-radius:999px;padding:2px 10px}
+.pill.bad{background:#fde8e3;color:#b4472b}
+.say{font-size:1.05rem;line-height:1.75;border-left:4px solid var(--acc);padding-left:12px;margin:8px 0}
+.vis,.cap{font-size:.9rem;color:#4a463d;margin:6px 0}
+.cap b,.vis b{color:var(--acc)}
+.warn{font-size:.88rem;background:var(--warn);border-left:4px solid var(--warnl);padding:6px 10px;border-radius:6px;margin:6px 0}
+button.cp{font:inherit;font-size:.9rem;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:7px 16px;cursor:pointer}
+</style></head>
+<body>
+<div class="top"><a href="index.html">← Tổng quan</a> · <a href="video.html">← Kịch bản video</a></div>
+<header><h1>Lời dẫn đầy đủ cho video (9 cảnh, ~4 phút 40 giây)</h1>
+<p class="lead">Mỗi cảnh có lời đọc, hình cần chiếu, chữ hiện trên màn hình và dòng cảnh báo an toàn. Máy đếm tự tính tốc độ đọc theo thời lượng cảnh; nên giữ dưới khoảng 3 từ/giây để nghe rõ.</p></header>
+<main>
+<div class="box"><strong>Cách dùng</strong>Đọc thử từng cảnh, nếu thấy dồn thì cắt bớt câu hoặc kéo dài cảnh bằng hình quay thật. Chỗ nào có số liệu thật của anh (khối lượng than, thời gian cháy, hiệu suất), hãy thay vào chỗ [ ].</div>
+<p><button class="cp" id="cpAll">Sao chép toàn bộ lời dẫn (đọc liền)</button> <span id="cpMsg" class="small"></span></p>
+<div id="list"></div>
+<div id="tot" class="readout"></div>
+
+<h2>Mẹo thu âm</h2>
+<ul>
+<li>Thu ở phòng nhỏ, nhiều đồ mềm (chăn, rèm) để ít vang; đặt micro cách miệng một gang tay.</li>
+<li>Thu từng cảnh riêng để dễ thay số liệu; để trống 1 giây đầu và cuối mỗi đoạn.</li>
+<li>Đọc chậm hơn nói chuyện thường 10%, nhấn các con số và các cảnh báo an toàn.</li>
+<li>Nếu không muốn dùng giọng mình, có thể dùng giọng đọc tổng hợp, nhưng nên ghi rõ trong mô tả.</li>
+</ul>
+</main>
+<footer><a href="index.html">Về trang tổng quan</a></footer>
+<script>
+const S=[
+{t:'0:00–0:27',d:27,title:'Mở đầu: đống phế phẩm',vis:'Cảnh vườn, đống trấu, rơm, vỏ cà phê, lõi ngô; thùng rác sinh hoạt.',cap:'Phế phẩm không phải rác',warn:'',say:'Mỗi vụ mùa, nhà nông nào cũng còn lại một đống trấu, rơm, vỏ cà phê, lõi ngô. Thêm vào đó là rác sinh hoạt mỗi ngày. Đốt ngoài trời thì khói bụi, hại phổi, hại cả xóm giềng. Bỏ đi thì phí. Chúng tôi muốn thử một cách khác: cho chúng quay vòng, khép kín, ngay tại nhà mình.'},
+{t:'0:27–0:55',d:28,title:'Sơ đồ vòng tuần hoàn',vis:'Sơ đồ vòng tuần hoàn ở trang chủ, lần lượt sáng từng ô.',cap:'1 Phế phẩm → 2 Bếp → 3 Than → 4 Trồng ớt → 5 Tương ớt · 6 Nhựa tách riêng',warn:'',say:'Mô hình có sáu bước. Phế phẩm khô vào bếp khí hóa để nấu ăn, và sau bữa nấu còn lại than. Than trộn với phân ủ để cải tạo đất trồng ớt. Ớt thu hoạch được nấu thành tương, ngay trên chính chiếc bếp ấy. Nhựa thì tách riêng: loại an toàn đi nhiệt phân thí nghiệm, loại còn lại đem tái chế hoặc thu gom đúng nơi.'},
+{t:'0:55–1:31',d:36,title:'Bếp không khói TLUD',vis:'Trang stove.html: kéo thanh tiến trình từ 0 đến 100%. Chuyển sang cảnh bếp thật: nhóm lửa, đặt nồi, ngọn lửa xanh, lấy than.',cap:'Cháy từ trên xuống · Gió thứ cấp đốt hết khí · ~45 phút/mẻ · Nhiên liệu < 15% ẩm',warn:'Không dùng trong phòng kín. Không nhóm lửa bằng xăng, dầu.',say:'Đầu tiên là bếp. Đây là bếp khí hóa TLUD, nghĩa là nhóm lửa từ trên và lửa cháy dần xuống. Phía dưới, nhiên liệu nóng lên và nhả ra khí cháy được. Khí này bay lên gặp luồng gió thứ hai ở miệng bếp và cháy hết, nên ngọn lửa màu xanh, gần như không khói. Mỗi mẻ khoảng bốn mươi lăm phút. Khi lửa tắt, trong bếp còn lại một lớp than đen. Với bếp của chúng tôi, một mẻ [ ] ký nhiên liệu đun sôi [ ] lít nước trong [ ] phút. Lưu ý: nhiên liệu phải thật khô, và không dùng bếp trong phòng kín.'},
+{t:'1:31–2:04',d:33,title:'Đốt rác không khói',vis:'Trang incinerator.html: kéo nhiệt độ buồng 2 từ 700 lên 850 °C, khói tắt dần. Cảnh lò thật nếu có.',cap:'≥ 850 °C · ≥ 2 giây · trộn gió · chỉ rác hữu cơ khô sạch',warn:'Không đốt PVC, ni lông, cao su, pin, rác y tế.',say:'Còn rác thì sao? Muốn đốt mà không khói, lò phải làm đủ ba việc: nhiệt độ buồng thứ hai trên tám trăm năm mươi độ, khí lưu lại ít nhất hai giây, và được trộn đều với gió. Dưới ngưỡng này là khói đen. Nhưng xin nhớ: lò nhỏ chỉ dành cho rác hữu cơ khô và sạch. Nhựa PVC, túi ni lông, cao su, pin tuyệt đối không được đốt, vì sinh ra chất độc như dioxin.'},
+{t:'2:04–2:36',d:32,title:'Than sinh học',vis:'Trang biochar.html: kéo tiến trình mẻ; cảnh hố nón thật, dập nước, nghiền than, trộn với phân ủ.',cap:'Than + phân ủ 2–4 tuần · Bón 1–5% theo thể tích đất',warn:'Than mới dập có thể bốc cháy lại: để nguội hẳn trước khi đóng bao.',say:'Phần than gọi là than sinh học. Chúng tôi làm trong hố hình nón: ngọn lửa phủ lên mặt, đốt dần từng lớp, khí được đốt hết, than bên dưới không thành tro. Khi hố đầy, dập nước cho nguội. Nhưng than mới chưa phải phân bón. Hãy nghiền nhỏ, trộn với phân ủ khoảng hai đến bốn tuần cho than no dinh dưỡng, rồi mới bón từ một đến năm phần trăm theo thể tích đất. Từ một trăm ký phế phẩm, chúng tôi thu được [ ] ký than.'},
+{t:'2:36–3:14',d:38,title:'Nhựa thành dầu (thí nghiệm)',vis:'Trang pyrolysis.html: kéo nhiệt độ 25 → 450 °C. Chỉ quay thiết bị thật nếu đủ an toàn; ưu tiên cảnh minh họa.',cap:'Chỉ PE · PP · PS · Loại PVC và PET · 400–480 °C · Quy mô thí nghiệm',warn:'Thiết bị có nguy cơ cháy nổ. Chỉ làm ngoài trời, có chuyên môn, đúng quy định. Dầu thu được chưa dùng cho xe hoặc bếp gia đình.',say:'Nhựa là phần phức tạp nhất. Chỉ nhựa PE, PP và xốp PS sạch mới nhiệt phân được. Chai PET và nhựa PVC phải loại ra. Nhựa được đun kín, không oxy, ở bốn trăm đến bốn trăm tám mươi độ, hơi bay ra được làm lạnh thành dầu thô. Đây là thiết bị nguy hiểm, có thể cháy nổ. Chỉ làm ở quy mô thí nghiệm, ngoài trời, có người chuyên môn, và đúng quy định địa phương. Dầu thu được chưa dùng được cho xe máy hay bếp gia đình.'},
+{t:'3:14–3:47',d:33,title:'Tương ớt an toàn',vis:'Trang chili.html: kéo thanh giấm cho pH vào vùng xanh. Cảnh rửa ớt, xay, nấu, đo pH, rót nóng, úp lọ.',cap:'pH < 4,2 (tốt nhất 3,8–4,0) · Rót nóng ≥ 85 °C · Úp 2 phút',warn:'Đeo găng và kính khi xay, nấu ớt; thông gió. Lọ phồng, nổi bọt, có mùi lạ thì bỏ.',say:'Cuối cùng là tương ớt. Rửa ớt, bỏ cuống, xay cùng tỏi, nấu với đường, muối, giấm. Điều quan trọng nhất không phải là vị, mà là độ chua: pH phải dưới bốn phẩy hai, tốt nhất khoảng ba phẩy tám đến bốn. Rót tương khi còn trên tám mươi lăm độ vào lọ đã tiệt trùng, đậy ngay, úp hai phút. Nếu bán ra thị trường, phải tự công bố sản phẩm và ghi nhãn đúng quy định.'},
+{t:'3:47–4:16',d:29,title:'Chi phí',vis:'Trang costs.html: bảng tổng hợp; phóng to dòng bộ tối thiểu.',cap:'Bộ tối thiểu ~15 triệu · Lò đốt rác ~12 triệu · Nhiệt phân ~16,5 triệu (ước tính)',warn:'Ước tính tham khảo, cần báo giá thật tại địa phương.',say:'Vậy tốn bao nhiêu? Một bộ tối thiểu gồm bếp, làm than và dụng cụ làm tương khoảng mười lăm triệu đồng. Lò đốt rác khoảng mười hai triệu, thiết bị nhiệt phân thí nghiệm khoảng mười sáu triệu rưỡi. Hai thứ sau cần thêm giấy phép và đồ bảo hộ, không nên cắt phần an toàn. Đây là con số ước tính, anh chị nên xin báo giá thật tại địa phương.'},
+{t:'4:16–4:39',d:23,title:'Kết',vis:'Cảnh gia đình, hũ tương, luống ớt; hiện link tài liệu.',cap:'Link tài liệu và hình mô phỏng trong phần mô tả',warn:'',say:'Mô hình này vẫn đang thử nghiệm, số liệu nào cũng cần đo lại trên thiết bị thật. Nếu anh chị muốn bắt đầu, hãy bắt đầu từ cái bếp và đống than. Toàn bộ tài liệu, hình mô phỏng và bảng chi phí có trong link ở phần mô tả. Cảm ơn anh chị đã xem.'}
+];
+const $=id=>document.getElementById(id);
+const wc=s=>s.replace(/\[ \]/g,'').trim().split(/\s+/).length;
+let html='',T=0,D=0;
+S.forEach((s,i)=>{const w=wc(s.say),r=w/s.d;T+=w;D+=s.d;
+ html+=`<div class="sc"><h3>Cảnh ${i+1}: ${s.title}</h3><div class="meta"><span class="pill">${s.t}</span><span class="pill">${w} từ / ${s.d} giây</span><span class="pill ${r>3.1?'bad':''}">${r.toFixed(1)} từ/giây ${r>3.1?'· hơi nhanh, cắt bớt hoặc kéo dài cảnh':'· dễ nghe'}</span></div>
+ <div class="vis"><b>Hình:</b> ${s.vis}</div><div class="say">${s.say.replace(/\[ \]/g,'<mark>[ ]</mark>')}</div>
+ <div class="cap"><b>Chữ trên màn hình:</b> ${s.cap}</div>${s.warn?`<div class="warn"><b>Dòng cảnh báo:</b> ${s.warn}</div>`:''}</div>`});
+$('list').innerHTML=html;
+$('tot').innerHTML=`<div>Tổng số từ<b>${T}</b></div><div>Tổng thời lượng<b>${Math.floor(D/60)}:${String(D%60).padStart(2,'0')}</b></div><div>Tốc độ trung bình<b>${(T/D).toFixed(1)} từ/giây</b></div>`;
+$('cpAll').onclick=async()=>{const txt=S.map((s,i)=>`CẢNH ${i+1} (${s.t}) ${s.title}\n${s.say}`).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);$('cpMsg').textContent='Đã sao chép.'}catch(e){$('cpMsg').textContent='Không sao chép được, hãy bôi đen và copy tay.'}};
+</script>
+</body></html>

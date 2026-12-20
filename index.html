@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô hình xanh: bếp không khói · than sinh học · nhiệt phân nhựa · tương ớt</title>
+<meta name="claude:search" content="Bộ tài liệu tiếng Việt về mô hình xanh khép kín: bếp không khói TLUD, lò đốt rác hai buồng, than sinh học từ phế phẩm nông nghiệp, nhiệt phân nhựa PE/PP/PS thành dầu và làm tương ớt. Có sơ đồ vòng tuần hoàn, năm trang chuyên sâu với hình mặt cắt động, thanh trượt và máy tính thông số. Giao diện nền kem, thẻ xanh lá, giống một cuốn cẩm nang kỹ thuật.">
+<style>
+:root{--bg:#f6f3ec;--ink:#22201b;--mut:#6b655a;--card:#fffdf8;--line:#ddd6c6;--acc:#2f6b4f;--acc2:#b4472b;--warn:#fff1d6;--warnl:#e0a53a;--red:#fde8e3;--redl:#c0452b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:40px 20px 24px;max-width:980px;margin:auto}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;margin:0 0 8px}
+header p{color:var(--mut);margin:0;max-width:70ch}
+main{max-width:980px;margin:auto;padding:0 20px 60px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 8px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.node b{display:block;color:var(--acc)}
+.node.out{border-color:var(--acc);background:#eaf3ee}
+.note-flow{font-size:.85rem;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 0;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+section.tab{display:none;padding-top:20px}
+section.tab.on{display:block}
+h2{margin:0 0 4px;font-size:1.5rem}
+h3{margin:26px 0 8px;font-size:1.05rem;color:var(--acc)}
+.lead{color:var(--mut);margin:0 0 12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#efeadd;font-weight:600}
+tr:last-child td{border-bottom:0}
+ol,ul{padding-left:1.25rem;margin:6px 0}
+li{margin:3px 0}
+.box{border-left:4px solid var(--warnl);background:var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+.box.red{border-color:var(--redl);background:var(--red)}
+.box strong{display:block}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+.calc h4{margin:0 0 10px;font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mut);gap:3px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:110px}
+.res{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.res div{background:#f1f6f3;border-radius:8px;padding:8px 10px;font-size:.85rem;color:var(--mut)}
+.res b{display:block;font-size:1.15rem;color:var(--acc)}
+.small{font-size:.85rem;color:var(--mut)}
+.deep{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:600;margin:6px 0 10px}
+footer{max-width:980px;margin:auto;padding:0 20px 40px;color:var(--mut);font-size:.85rem}
+@media print{nav,.calc{display:none}section.tab{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mô hình xanh khép kín: phế phẩm nông nghiệp → năng lượng, than, phân bón, thực phẩm</h1>
+  <p>Năm hạng mục nối với nhau thành một vòng tuần hoàn: bếp không khói, đốt rác sạch, than sinh học, nhiệt phân nhựa thành dầu, và làm tương ớt. Các số liệu là điểm khởi đầu cho bản thử nghiệm quy mô nhỏ, cần đo đạc và chỉnh lại trên thiết bị thật.</p>
+</header>
+<main>
+  <div class="flow" aria-label="Sơ đồ vòng tuần hoàn">
+    <div class="node"><b>1. Phế phẩm</b>Trấu, lõi ngô, vỏ cà phê, vỏ dừa, mùn cưa, rơm</div>
+    <div class="node"><b>2. Bếp khí hóa (TLUD)</b>Nấu ăn gần như không khói, sinh ra than</div>
+    <div class="node out"><b>3. Than sinh học</b>Cải tạo đất, viên nén chất đốt, lọc</div>
+    <div class="node"><b>4. Trồng ớt</b>Than ủ phân → đất tơi, giữ nước</div>
+    <div class="node out"><b>5. Tương ớt</b>Nấu bằng bếp ở bước 2</div>
+    <div class="node"><b>6. Nhựa PE/PP/PS</b>Tách riêng, nhiệt phân ra dầu + khí; khí quay lại làm nhiên liệu</div>
+  </div>
+  <p class="note-flow">Rác còn lại được phân loại: hữu cơ ướt đem ủ phân, hữu cơ khô vào bếp/lò, nhựa PE/PP/PS vào nhiệt phân, còn PVC, PET, pin, y tế, túi nhôm, hàng nguy hại đem tới điểm thu gom đúng quy định.</p>
+
+  <p style="margin:18px 0 0"><a class="deep" href="costs.html">💰 Dự toán chi phí từng thiết bị</a> <a class="deep" style="background:#b4472b" href="video.html">🎬 Kịch bản video riêng</a> <a class="deep" style="background:#2a6fb0" href="watch.html">▶ Xem video sơ bộ</a></p>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-t="t1">Bếp không khói</button>
+    <button role="tab" aria-selected="false" data-t="t2">Đốt rác không khói</button>
+    <button role="tab" aria-selected="false" data-t="t3">Than sinh học</button>
+    <button role="tab" aria-selected="false" data-t="t4">Nhựa → dầu</button>
+    <button role="tab" aria-selected="false" data-t="t5">Tương ớt</button>
+  </nav>
+
+  <!-- 1 -->
+  <section class="tab on" id="t1">
+    <p><a class="deep" href="stove.html">▶ Xem chuyên sâu có hình mô phỏng: Bếp không khói</a></p>
+    <h2>1. Bếp không khói (khí hóa TLUD)</h2>
+    <p class="lead">TLUD (Top-Lit UpDraft): nhóm lửa từ trên, lửa lan xuống chậm, khí cháy được đốt lần hai bằng gió thứ cấp nên gần như không khói và còn lại than.</p>
+    <h3>Cấu tạo (hai lon lồng nhau, làm bằng thép tấm hoặc thùng tôn dày)</h3>
+    <table>
+      <tr><th>Bộ phận</th><th>Thông số khởi đầu</th></tr>
+      <tr><td>Buồng nhiên liệu (lon trong)</td><td>Đường kính 100–150 mm, cao 250–400 mm</td></tr>
+      <tr><td>Gió sơ cấp</td><td>Lỗ đáy, tổng diện tích khoảng 5–8% tiết diện buồng; có nắp trượt để chỉnh gió</td></tr>
+      <tr><td>Gió thứ cấp</td><td>Hàng lỗ nhỏ (Ø 4–6 mm) quanh miệng buồng, tổng diện tích khoảng 6–10% tiết diện; gió đi qua khe giữa hai lon nên được làm nóng trước</td></tr>
+      <tr><td>Khe đặt nồi</td><td>Mặt nồi cách miệng bếp 8–12 mm để khí nóng chạy sát đáy nồi</td></tr>
+      <tr><td>Chân bếp</td><td>Cao 5–8 cm, cách nhiệt mặt đất, có tay cầm chịu nhiệt</td></tr>
+    </table>
+    <h3>Cách vận hành</h3>
+    <ol>
+      <li>Nạp đầy nhiên liệu khô (độ ẩm &lt; 15%) đến sát miệng, nén nhẹ, không để rỗng.</li>
+      <li>Nhóm lửa ở mặt trên bằng ít cồn khô hoặc giấy, đặt nồi lên khi ngọn lửa xanh/vàng đều xuất hiện.</li>
+      <li>Khi nhiên liệu hết ngọn lửa tắt, còn lại than: đậy kín hoặc đổ vào hộp kín để tắt (xem phần 3).</li>
+    </ol>
+    <div class="calc">
+      <h4>Tính kích thước buồng theo công suất</h4>
+      <div class="row">
+        <label>Công suất lửa (kW)<input id="s_kw" type="number" value="4" min="1" max="10" step="0.5"></label>
+        <label>Nhiên liệu<select id="s_fuel"><option value="0.12">Trấu (rời)</option><option value="0.20">Mảnh gỗ / lõi ngô</option><option value="0.60">Viên nén</option></select></label>
+        <label>Thời gian cháy 1 mẻ (phút)<input id="s_min" type="number" value="45" min="20" max="120"></label>
+      </div>
+      <div class="res" id="s_out"></div>
+      <p class="small">Giả định: nhiệt trị 4,4 kWh/kg khô, tốc độ khí hóa riêng 100 kg/m²·h. Đây là ước lượng, hãy thử rồi chỉnh.</p>
+    </div>
+    <div class="box"><strong>An toàn</strong>Bếp và than rất nóng; đặt nơi thoáng, xa vật dễ cháy. Không dùng trong phòng kín vì CO vẫn sinh ra dù ít khói. Không nhóm lửa bằng xăng.</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="tab" id="t2">
+    <p><a class="deep" href="incinerator.html">▶ Xem chuyên sâu có hình mô phỏng: Đốt rác không khói</a></p>
+    <h2>2. Đốt rác không khói</h2>
+    <p class="lead">Khói đen và mùi sinh ra do cháy không hoàn toàn. Muốn sạch phải đủ nhiệt, đủ oxy, đủ thời gian lưu. Mô hình dưới đây dành cho rác hữu cơ khô và sạch.</p>
+    <div class="box red"><strong>Không đốt nhựa PVC, nhựa lẫn, túi ni lông, cao su, gỗ ngâm tẩm, pin, rác y tế</strong>Đốt ở lò nhỏ tạo dioxin, furan, HCl và kim loại nặng mà ống khói không thể xử lý. Lò gia đình không đạt tiêu chuẩn đó, nên nhựa chỉ đi vào nhiệt phân kín (phần 4) hoặc tái chế.</div>
+    <h3>Mô hình lò hai buồng</h3>
+    <table>
+      <tr><th>Buồng</th><th>Vai trò</th><th>Thông số</th></tr>
+      <tr><td>Buồng 1 (sơ cấp)</td><td>Khí hóa/đốt thiếu gió, rác khô nạp từ trên hoặc cửa bên</td><td>Khoảng 500–800 °C, gió điều chỉnh được</td></tr>
+      <tr><td>Buồng 2 (thứ cấp)</td><td>Đốt hết khí và hạt khói, có đầu phun gió và mỏ đốt mồi</td><td>≥ 850 °C, lưu khí ≥ 2 giây (tham chiếu chuẩn lò đốt chất thải)</td></tr>
+      <tr><td>Ống khói</td><td>Tạo tuỳ lực, có lỗ đo nhiệt</td><td>Cao ≥ 3–4 m, bọc cách nhiệt</td></tr>
+    </table>
+    <div class="calc">
+      <h4>Thể tích buồng thứ cấp</h4>
+      <div class="row">
+        <label>Rác đốt (kg/giờ)<input id="i_kg" type="number" value="10" min="1" step="1"></label>
+        <label>Khí thải riêng (Nm³/kg)<input id="i_nm" type="number" value="8" step="0.5"></label>
+        <label>Nhiệt độ buồng 2 (°C)<input id="i_t" type="number" value="850" step="10"></label>
+        <label>Thời gian lưu (s)<input id="i_s" type="number" value="2" step="0.5"></label>
+      </div>
+      <div class="res" id="i_out"></div>
+    </div>
+    <h3>Trước khi đốt</h3>
+    <ul>
+      <li>Phân loại: hữu cơ ướt ủ phân, giấy/kim loại/thủy tinh tái chế, rác nguy hại thu gom riêng.</li>
+      <li>Phơi khô rác hữu cơ trước khi đốt để nhiệt buồng đạt chuẩn.</li>
+      <li>Tro đem chôn hoặc trộn vật liệu, không rải trực tiếp nếu rác có lẫn thứ lạ.</li>
+      <li>Kiểm tra quy định địa phương về đốt chất thải trước khi vận hành.</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="tab" id="t3">
+    <p><a class="deep" href="biochar.html">▶ Xem chuyên sâu có hình mô phỏng: Than sinh học</a></p>
+    <h2>3. Phế phẩm nông nghiệp → than sinh học</h2>
+    <p class="lead">Nhiệt phân sinh khối ở 400–600 °C với rất ít oxy tạo than giàu carbon. Khí sinh ra được đốt làm nhiệt (chính là bếp TLUD ở phần 1).</p>
+    <table>
+      <tr><th>Cách làm</th><th>Quy mô</th><th>Ghi chú</th></tr>
+      <tr><td>Bếp TLUD</td><td>Hộ gia đình, 1–3 kg/mẻ</td><td>Vừa nấu ăn vừa ra than</td></tr>
+      <tr><td>Lò Kon-Tiki / hố hình nón</td><td>50–500 kg/mẻ</td><td>Đốt từ trên, dập bằng nước, rẻ nhất</td></tr>
+      <tr><td>Thùng phuy có ống khói</td><td>20–100 kg/mẻ</td><td>Dễ làm, kiểm soát khói kém hơn</td></tr>
+      <tr><td>Lò retort kín</td><td>Hợp tác xã</td><td>Thu khí, sạch nhất, chi phí cao</td></tr>
+    </table>
+    <h3>Sử dụng</h3>
+    <ul>
+      <li><b>Cải tạo đất:</b> nghiền nhỏ, ủ chung phân hữu cơ hoặc nước tiểu pha loãng 2–4 tuần (nạp dưỡng chất), trộn 1–5% theo thể tích đất.</li>
+      <li><b>Viên than/than tổ ong:</b> trộn bột than với 5–10% bột sắn hoặc đất sét làm chất kết dính, ép và phơi khô.</li>
+      <li><b>Lọc, khử mùi:</b> than từ vỏ dừa/gỗ phù hợp nhất.</li>
+    </ul>
+    <div class="calc">
+      <h4>Ước tính sản lượng than</h4>
+      <div class="row">
+        <label>Phế phẩm khô (kg)<input id="b_kg" type="number" value="100" min="1"></label>
+        <label>Loại<select id="b_t">
+          <option value="0.35,0.40">Trấu</option><option value="0.25,0.70">Lõi ngô</option>
+          <option value="0.28,0.65">Vỏ cà phê</option><option value="0.30,0.85">Vỏ dừa</option>
+          <option value="0.22,0.80">Mùn cưa / gỗ</option><option value="0.28,0.50">Rơm</option></select></label>
+      </div>
+      <div class="res" id="b_out"></div>
+      <p class="small">Hiệu suất và hàm lượng carbon là giá trị điển hình; thực tế phụ thuộc nhiệt độ và độ ẩm. CO₂ quy đổi là cận trên, chưa trừ phần carbon phân hủy dần trong đất.</p>
+    </div>
+    <div class="box"><strong>An toàn</strong>Than mới tạo có thể tự bốc cháy khi đóng kín nóng. Dập bằng nước hoặc đậy kín thiếu gió, để nguội hẳn. Đeo khẩu trang khi nghiền, bột than rất mịn.</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="tab" id="t4">
+    <p><a class="deep" href="pyrolysis.html">▶ Xem chuyên sâu có hình mô phỏng: Nhựa → dầu</a></p>
+    <h2>4. Nhựa → dầu (nhiệt phân)</h2>
+    <p class="lead">Nhiệt phân đun nhựa ở 400–500 °C trong môi trường gần như không oxy; hơi được ngưng thành dầu, khí không ngưng được đốt lại để cấp nhiệt cho lò.</p>
+    <div class="box red"><strong>Chỉ làm ở quy mô thí nghiệm có người có chuyên môn, ngoài trời, và theo đúng quy định môi trường địa phương</strong>Lò nhiệt phân có nguy cơ cháy nổ và phát thải độc nếu thiết kế sai. Dầu thu được là hỗn hợp chưa tinh chế, không dùng cho xe máy, ô tô hay bếp trong nhà.</div>
+    <table>
+      <tr><th>Loại nhựa</th><th>Ký hiệu</th><th>Dùng được?</th><th>Dầu (khối lượng)</th></tr>
+      <tr><td>PE (túi, màng, chai HDPE)</td><td>2, 4</td><td>Có</td><td>~70–80%</td></tr>
+      <tr><td>PP (hộp, nắp)</td><td>5</td><td>Có</td><td>~65–75%</td></tr>
+      <tr><td>PS (xốp, hộp xốp)</td><td>6</td><td>Có</td><td>~70–85%</td></tr>
+      <tr><td>PVC</td><td>3</td><td><b>Không</b>: sinh HCl ăn mòn, độc</td><td>–</td></tr>
+      <tr><td>PET (chai nước)</td><td>1</td><td><b>Không</b>: tạo axit terephthalic làm tắc ống; tái chế riêng</td><td>–</td></tr>
+    </table>
+    <h3>Sơ đồ thiết bị mô hình phòng thí nghiệm</h3>
+    <ol>
+      <li><b>Lò phản ứng</b> bằng thép nồi hơi dày ≥ 6 mm, nắp bích có gioăng chịu nhiệt, nạp ≤ 50% thể tích.</li>
+      <li><b>Gia nhiệt</b> ngoài bằng lửa từ khí nhiệt phân + củi/than, có cặp nhiệt điện đọc nhiệt độ liên tục.</li>
+      <li><b>Ống dẫn hơi</b> nghiêng lên rồi xuống, tránh tắc, có bẫy cặn sáp.</li>
+      <li><b>Bình ngưng</b> ống xoắn trong bể nước tuần hoàn.</li>
+      <li><b>Bình chứa dầu</b> có van xả đáy.</li>
+      <li><b>Bẫy nước/chống cháy ngược</b> trước khi dẫn khí về mỏ đốt.</li>
+      <li><b>Van xả áp</b> và áp kế ngay sau lò (bắt buộc), bình chữa cháy CO₂/bột bên cạnh.</li>
+    </ol>
+    <div class="calc">
+      <h4>Cân bằng vật chất</h4>
+      <div class="row">
+        <label>Khối lượng nhựa (kg)<input id="p_kg" type="number" value="10" min="1"></label>
+        <label>Loại<select id="p_t"><option value="0.75,0.18">PE</option><option value="0.70,0.20">PP</option><option value="0.78,0.10">PS</option><option value="0.65,0.20">PE/PP lẫn</option></select></label>
+      </div>
+      <div class="res" id="p_out"></div>
+      <p class="small">Dầu ~0,8 kg/L, nhiệt trị ~42 MJ/kg. Hiệu suất là giá trị điển hình trong tài liệu, thiết bị thực có thể thấp hơn.</p>
+    </div>
+    <h3>Dùng dầu thế nào cho an toàn</h3>
+    <ul>
+      <li>Đốt trong lò công nghiệp/lò nung có mỏ đốt phù hợp và kiểm soát khí thải.</li>
+      <li>Chưng cất phân đoạn nếu muốn tách thành phần nhẹ (cần thiết bị và giấy phép riêng).</li>
+      <li>Cặn than còn lại xử lý như chất thải, không đem làm phân bón.</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section class="tab" id="t5">
+    <p><a class="deep" href="chili.html">▶ Xem chuyên sâu có hình mô phỏng: Tương ớt</a></p>
+    <h2>5. Làm tương ớt</h2>
+    <p class="lead">Tương ớt kiểu Việt Nam, chua ngọt, đạt pH an toàn để bảo quản ở nhiệt độ thường.</p>
+    <div class="calc">
+      <h4>Công thức theo khối lượng ớt</h4>
+      <div class="row"><label>Ớt tươi (kg)<input id="c_kg" type="number" value="1" min="0.1" step="0.1"></label></div>
+      <div class="res" id="c_out"></div>
+    </div>
+    <h3>Cách làm</h3>
+    <ol>
+      <li>Rửa ớt, bỏ cuống, xay cùng tỏi. Đeo găng tay.</li>
+      <li>Nấu hỗn hợp với đường, muối, nước ở lửa vừa 10–15 phút, khuấy đều.</li>
+      <li>Cho giấm, bột bắp hoặc bột sắn hòa nước để sệt, nấu thêm 3–5 phút.</li>
+      <li>Đo pH khi nguội một chút, cần đạt khoảng 3,8–4,0 (không quá 4,2), thiếu thì thêm giấm.</li>
+      <li>Rót nóng (≥ 85 °C) vào lọ thủy tinh đã tiệt trùng bằng nước sôi, đậy kín, úp 2 phút, lật lại để nguội.</li>
+      <li>Dán nhãn ngày sản xuất; mở nắp thì bảo quản lạnh.</li>
+    </ol>
+    <div class="box"><strong>Kiểm soát</strong>Dùng que thử pH hoặc máy đo pH. Chất bảo quản (sorbat/benzoat) chỉ dùng đúng liều theo quy định; nếu bán ra thị trường phải tự công bố sản phẩm và tuân thủ quy định an toàn thực phẩm.</div>
+    <p class="small">Mẹo: nấu bằng bếp TLUD ở phần 1, hãy chuẩn bị đủ nhiên liệu cho cả mẻ (≈ 30–40 phút) để không phải mở nắp nạp giữa chừng.</p>
+  </section>
+</main>
+<footer>Tài liệu mô hình thử nghiệm. Số liệu mang tính tham khảo, cần thử nghiệm và hiệu chỉnh. Tuân thủ quy định về môi trường, phòng cháy và an toàn thực phẩm tại địa phương.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=1)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const cell=(l,v)=>`<div>${l}<b>${v}</b></div>`;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  scrollTo({top:0});
+});
+function stove(){
+  const kw=+$('s_kw').value,bulk=+$('s_fuel').value,min=+$('s_min').value;
+  const rate=kw/4.4;                  // kg/h
+  const area=rate/100;                 // m2
+  const dia=Math.sqrt(4*area/Math.PI)*1000; // mm
+  const batch=rate*min/60;             // kg
+  const vol=batch/bulk;                // L
+  const h=vol/1000/area*1000;          // mm
+  const a=Math.PI*dia*dia/4/100;       // cm2
+  $('s_out').innerHTML=cell('Nhiên liệu tiêu thụ',f(rate,2)+' kg/giờ')+cell('Đường kính buồng',f(dia,0)+' mm')+
+    cell('Nhiên liệu mỗi mẻ',f(batch,2)+' kg')+cell('Chiều cao cột nhiên liệu',f(h,0)+' mm')+
+    cell('Tiết diện gió sơ cấp (~6%)',f(a*0.06,1)+' cm²')+cell('Tiết diện gió thứ cấp (~8%)',f(a*0.08,1)+' cm²');
+}
+function inc(){
+  const kg=+$('i_kg').value,nm=+$('i_nm').value,T=+$('i_t').value,s=+$('i_s').value;
+  const q=kg*nm/3600*(T+273.15)/273.15; // m3/s actual
+  const v=q*s;
+  $('i_out').innerHTML=cell('Lưu lượng khí thực tế',f(q,3)+' m³/s')+cell('Thể tích buồng 2 tối thiểu',f(v*1000,0)+' lít')+
+    cell('Gợi ý có dự phòng +30%',f(v*1300,0)+' lít');
+}
+function bio(){
+  const [y,c]=$('b_t').value.split(',').map(Number),kg=+$('b_kg').value;
+  const char=kg*y,carbon=char*c;
+  $('b_out').innerHTML=cell('Than thu được',f(char,1)+' kg')+cell('Carbon trong than',f(carbon,1)+' kg')+
+    cell('CO₂ quy đổi (cận trên)',f(carbon*44/12,0)+' kg')+cell('Cần chất kết dính (8%)',f(char*0.08,1)+' kg bột sắn');
+}
+function pyro(){
+  const [o,g]=$('p_t').value.split(',').map(Number),kg=+$('p_kg').value;
+  const oil=kg*o,gas=kg*g,res=kg-oil-gas;
+  $('p_out').innerHTML=cell('Dầu',f(oil,1)+' kg ≈ '+f(oil/0.8,1)+' L')+cell('Khí (cấp nhiệt lại)',f(gas,1)+' kg')+
+    cell('Cặn/than',f(res,1)+' kg')+cell('Năng lượng trong dầu',f(oil*42/3.6,1)+' kWh')+
+    cell('Thể tích lò tối thiểu',f(kg/0.9/0.5,0)+' lít');
+}
+function chili(){
+  const k=+$('c_kg').value;
+  const items=[['Ớt tươi',k,'kg'],['Tỏi',k*0.12,'kg'],['Đường',k*0.2,'kg'],['Muối',k*0.035,'kg'],['Giấm (5%)',k*120,'ml'],['Nước',k*150,'ml'],['Bột bắp/sắn',k*0.02,'kg']];
+  const total=k*(1+0.12+0.2+0.035+0.12+0.15+0.02);
+  $('c_out').innerHTML=items.map(i=>cell(i[0],i[2]==='kg'?(i[1]<0.1?f(i[1]*1000,0)+' g':f(i[1],2)+' kg'):f(i[1],0)+' ml')).join('')+
+    cell('Tổng trước khi nấu',f(total,2)+' kg')+cell('Thu được sau nấu (~90%)',f(total*0.9,2)+' kg');
+}
+[['s_kw','s_fuel','s_min'],['i_kg','i_nm','i_t','i_s'],['b_kg','b_t'],['p_kg','p_t'],['c_kg']].forEach((g,i)=>{
+  const fn=[stove,inc,bio,pyro,chili][i];g.forEach(id=>$(id).addEventListener('input',fn));fn();
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
