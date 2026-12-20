@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dự toán chi phí từng thiết bị</title><link rel="stylesheet" href="assets/deep.css">
+<style>
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+nav.tabs button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bom input[type=number]{width:110px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.bom input.q{width:64px}
+td.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;background:#f1f6f3}
+.grp{background:#efeadd;font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0}
+.tot div{background:#f1f6f3;border-radius:8px;padding:8px 12px;font-size:.82rem;color:var(--mut)}
+.tot b{display:block;font-size:1.2rem;color:var(--acc)}
+.bom{overflow-x:auto}
+</style></head>
+<body>
+<div class="top"><a href="index.html">← Tổng quan</a> · <a href="video.html">Kịch bản video →</a></div>
+<header><h1>Dự toán chi phí từng thiết bị</h1>
+<p class="lead">Giá là mức tham khảo tại Việt Nam (đồng), em ước tính từ mặt bằng vật tư thông thường, chưa báo giá thật. Anh sửa số lượng, đơn giá trực tiếp trong bảng, tick "có sẵn" cho thứ tận dụng được, tổng sẽ tự cập nhật.</p></header>
+<main>
+<div class="box"><strong>Cách đọc</strong>Mỗi thiết bị có phương án quy mô thử nghiệm. Sai số thực tế có thể ±30% tùy địa phương, thời điểm và việc anh tận dụng vật liệu cũ. Nên xin 2–3 báo giá cơ khí tại chỗ trước khi chốt.</div>
+
+<div class="tot" id="sum"></div>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<div class="bom" id="bom"></div>
+
+<h2>Bảng tổng hợp toàn hệ thống</h2>
+<div class="bom"><table id="sumT"></table></div>
+<p class="small">Hệ thống đầy đủ gồm các thiết bị anh chọn. Cột "Hoàn vốn tham khảo" chỉ là ước lượng thô, không phải cam kết lợi nhuận.</p>
+
+<h2>Chi phí vận hành tham khảo</h2>
+<table>
+<tr><th>Hạng mục</th><th>Chi phí vận hành</th><th>Ghi chú</th></tr>
+<tr><td>Bếp TLUD</td><td>Gần 0 đ nếu dùng trấu/lõi ngô tự có; viên nén ≈ 3.000–5.000 đ/kg</td><td>Một mẻ 0,7–2 kg, cháy ~45 phút</td></tr>
+<tr><td>Lò đốt rác</td><td>Gas mồi ≈ 15.000–30.000 đ/ngày, điện quạt nhỏ</td><td>Lò chạy ổn định thì rác tự cháy</td></tr>
+<tr><td>Làm than sinh học</td><td>Công lao động là chính, 1–2 người/mẻ</td><td>100 kg phế phẩm cho 25–35 kg than; than bán lẻ giá tùy loại 3.000–10.000 đ/kg (tham khảo)</td></tr>
+<tr><td>Nhiệt phân nhựa</td><td>Nhiên liệu mồi + công; thu gom và phân loại nhựa tốn công nhất</td><td>10 kg nhựa PE/PP sạch cho khoảng 7 kg dầu thô</td></tr>
+<tr><td>Tương ớt</td><td>Giá vốn tham khảo 8.000–14.000 đ/lọ 250 g chưa gồm công (xem trang tương ớt)</td><td>Chi phí kiểm nghiệm/công bố tính một lần</td></tr>
+</table>
+
+<div class="box red"><strong>Chi phí an toàn và pháp lý không nên cắt</strong>Van xả áp, bẫy chống cháy ngược, bình chữa cháy, bảo hộ lao động và giấy phép/xác nhận địa phương là phần bắt buộc, nhất là với lò đốt rác và nhiệt phân nhựa. Em đã đưa vào bảng ở các dòng tương ứng.</div>
+</main>
+<footer>Đơn giá chỉ để lập kế hoạch ngân sách, không phải báo giá. <a href="index.html">Về trang tổng quan</a></footer>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('vi-VN');
+const $=id=>document.getElementById(id);
+// [nhóm, tên, SL, đơn vị, đơn giá, ghi chú]
+const D={
+ stove:{name:'Bếp TLUD',roi:'Tiết kiệm củi/gas; giá trị chính là bớt khói và có than',items:[
+  ['Thân','Ống/lon thép trong Ø 130–140 mm, cao 300 mm',1,'cái',30000,'Tận dụng thùng sơn, lon lớn'],
+  ['Thân','Lon ngoài Ø 180 mm, cao 280 mm',1,'cái',40000,''],
+  ['Thân','Thép tấm 2 mm (đáy, nắp trượt gió)',0.2,'m²',300000,'Cắt theo bản vẽ'],
+  ['Thân','Chân + vòng đỡ nồi thép Ø 8',1,'bộ',30000,''],
+  ['Thân','Tay cầm có vỏ cách nhiệt',1,'cái',20000,''],
+  ['Hoàn thiện','Sơn chịu nhiệt',1,'lon',70000,'Chịu ≥ 600 °C'],
+  ['Gia công','Cắt, khoan lỗ gió, hàn (thuê)',1,'công',100000,'Bằng 0 nếu tự làm'],
+  ['Thử','Nhiên liệu thử + nước đun thử',1,'bộ',20000,''],
+  ['Thử','Cân + nhiệt kế đo thử nghiệm',1,'bộ',150000,'Dùng chung cho các mục khác']]},
+ rocket:{name:'Bếp rocket (phương án 2)',roi:'Rẻ hơn, không ra than',items:[
+  ['Thân','Gạch chịu lửa (buồng cháy, ống đứng)',8,'viên',15000,''],
+  ['Thân','Ống tôn/thép Ø 150 làm ống khói',1,'ống',40000,''],
+  ['Thân','Trấu + tro + đất sét cách nhiệt',1,'bộ',30000,'Có thể tự kiếm'],
+  ['Thân','Khung đặt nồi bằng thép',1,'cái',50000,''],
+  ['Gia công','Công xây/lắp',1,'công',100000,'']]},
+ incin:{name:'Lò đốt rác hai buồng (≈ 10 kg/giờ)',roi:'Không sinh lợi trực tiếp; giá trị là xử lý rác hữu cơ khô tại chỗ',items:[
+  ['Khung vỏ','Thép tấm/thép hộp khung lò (≈ 80 kg)',80,'kg',22000,'Thép dày 3 mm'],
+  ['Khung vỏ','Cửa nạp + bản lề + gioăng chịu nhiệt',1,'bộ',500000,''],
+  ['Lót chịu lửa','Gạch chịu lửa buồng 1 và 2',60,'viên',18000,''],
+  ['Lót chịu lửa','Vữa/xi măng chịu lửa',3,'bao',150000,''],
+  ['Lót chịu lửa','Bông gốm/cách nhiệt bọc ngoài',1,'bộ',600000,''],
+  ['Khói','Ống khói thép/inox Ø 200, cao 4 m',1,'bộ',900000,'Có chụp mưa'],
+  ['Đốt','Mỏ đốt mồi gas + van + bình + ống',1,'bộ',1200000,'Giữ ≥ 850 °C ở buồng 2'],
+  ['Đốt','Quạt gió thứ cấp nhỏ + ống phân phối',1,'bộ',600000,''],
+  ['Đo','Cặp nhiệt loại K + đồng hồ hiển thị',1,'bộ',700000,'Bắt buộc có'],
+  ['Gia công','Công hàn, xây, lắp, chạy thử',1,'công',2500000,'Thuê cơ khí'],
+  ['An toàn','Bình chữa cháy + bảo hộ (găng, kính, khẩu trang)',1,'bộ',500000,'']]},
+ biochar:{name:'Làm than sinh học (hố Kon-Tiki + thiết bị phụ)',roi:'Than dùng bón/bán lẻ; nhiều hộ làm để giảm chi phí phân bón',items:[
+  ['Lò','Đào hố nón (miệng 1–1,5 m)',1,'công',300000,'Tự đào thì 0 đ'],
+  ['Lò','Thùng phuy 200 L + ống khói 4 m (phương án phụ)',1,'bộ',550000,'Không bắt buộc nếu dùng hố'],
+  ['Dụng cụ','Xẻng, cào, vòi nước, xô',1,'bộ',350000,''],
+  ['Dụng cụ','Nhiệt kế hồng ngoại',1,'cái',350000,'Đo mặt cháy, nhiệt than'],
+  ['Dụng cụ','Sàng + máy nghiền búa nhỏ (tùy chọn)',1,'bộ',3600000,'Có thể nghiền thủ công lúc đầu'],
+  ['Viên than','Khuôn ép thủ công',1,'cái',500000,''],
+  ['An toàn','Găng, khẩu trang, kính',2,'bộ',100000,'']]},
+ pyro:{name:'Nhiệt phân nhựa quy mô thí nghiệm (≈ 10 kg/mẻ)',roi:'Khó có lãi ở quy mô nhỏ nếu tính đủ công thu gom và an toàn',items:[
+  ['Lò phản ứng','Thép tấm 6 mm (≈ 60 kg) gia công thân lò 40 L',60,'kg',25000,'Thép nồi hơi'],
+  ['Lò phản ứng','Mặt bích, nắp, gioăng chịu nhiệt',1,'bộ',600000,''],
+  ['An toàn','Van xả áp + áp kế + van bi',1,'bộ',1200000,'Bắt buộc'],
+  ['An toàn','Bẫy nước/chống cháy ngược',1,'bộ',700000,'Bắt buộc'],
+  ['An toàn','Bình chữa cháy bột + CO₂',2,'bình',500000,''],
+  ['An toàn','Bảo hộ: găng, kính, mặt nạ lọc hữu cơ',1,'bộ',1000000,''],
+  ['Đo','Cặp nhiệt + hiển thị (lò và ống)',2,'bộ',500000,''],
+  ['Thu dầu','Bình ngưng: ống xoắn inox/đồng + bể nước',1,'bộ',1500000,''],
+  ['Thu dầu','Bẫy sáp + bình chứa dầu inox',1,'bộ',800000,''],
+  ['Thu dầu','Bơm nước tuần hoàn + thùng',1,'bộ',600000,''],
+  ['Lò nhiệt','Lò gạch + mỏ đốt khí quay lại',1,'bộ',1500000,''],
+  ['Gia công','Hàn, thử áp, chạy thử có giám sát',1,'công',3000000,'Thuê cơ khí có kinh nghiệm bình áp']]},
+ chili:{name:'Xưởng tương ớt nhỏ (≈ 50 lọ/mẻ)',roi:'Có thể có lãi nhỏ nếu bán đúng kênh; xem tính chi phí mỗi mẻ ở trang tương ớt',items:[
+  ['Chế biến','Nồi inox 30 L',1,'cái',800000,''],
+  ['Chế biến','Máy xay công suất cao',1,'cái',1500000,''],
+  ['Chế biến','Dao, thớt, găng tay, tạp dề',1,'bộ',200000,''],
+  ['Đo','Cân điện tử 5 kg',1,'cái',300000,''],
+  ['Đo','Máy đo pH (hoặc que thử 80.000 đ)',1,'cái',600000,''],
+  ['Đo','Nhiệt kế thực phẩm',1,'cái',150000,''],
+  ['Đóng gói','Lọ 250 g + nắp (mẻ đầu 100 cái)',100,'cái',4500,'Tiêu hao'],
+  ['Đóng gói','Nhãn in, máy hàn miệng (tùy chọn)',1,'bộ',500000,''],
+  ['Vận hành','Kệ, khay, thùng tiệt trùng lọ',1,'bộ',400000,''],
+  ['Pháp lý','Kiểm nghiệm + tự công bố sản phẩm (nếu bán)',1,'lần',2000000,'Tùy địa phương và chỉ tiêu']]}
+};
+const KEYS=Object.keys(D);
+let cur='stove';
+// state: per item qty, price, own (đã có)
+const S={};KEYS.forEach(k=>S[k]=D[k].items.map(i=>({q:i[2],p:i[4],own:false})));
+function tot(k){return S[k].reduce((a,s)=>a+(s.own?0:s.q*s.p),0)}
+function render(){
+  $('tabs').innerHTML=KEYS.map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${D[k].name.split(' (')[0]}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;render()});
+  const d=D[cur];let rows='',last='';
+  d.items.forEach((it,i)=>{
+    if(it[0]!==last){rows+=`<tr><td colspan="7" class="grp">${it[0]}</td></tr>`;last=it[0]}
+    rows+=`<tr><td>${it[1]}</td><td><input class="q" type="number" step="any" min="0" id="q_${cur}_${i}" value="${S[cur][i].q}"></td><td>${it[3]}</td><td><input type="number" min="0" id="p_${cur}_${i}" value="${S[cur][i].p}"></td><td><input type="checkbox" id="o_${cur}_${i}" ${S[cur][i].own?'checked':''}></td><td class="n" id="t_${cur}_${i}"></td><td class="small">${it[5]}</td></tr>`;
+  });
+  $('bom').innerHTML=`<h2>${d.name}</h2><table><thead><tr><th>Hạng mục</th><th>SL</th><th>ĐV</th><th>Đơn giá (đ)</th><th>Có sẵn</th><th>Thành tiền</th><th>Ghi chú</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Cộng</td><td class="n" id="sub"></td><td></td></tr><tr><td colspan="5">Dự phòng phát sinh 15%</td><td class="n" id="res"></td><td></td></tr><tr><td colspan="5">TỔNG DỰ TOÁN</td><td class="n" id="all"></td><td></td></tr></tfoot></table><p class="small">${d.roi}.</p>`;
+  d.items.forEach((_,i)=>{
+    $(`q_${cur}_${i}`).oninput=e=>{S[cur][i].q=+e.target.value||0;calc()};
+    $(`p_${cur}_${i}`).oninput=e=>{S[cur][i].p=+e.target.value||0;calc()};
+    $(`o_${cur}_${i}`).onchange=e=>{S[cur][i].own=e.target.checked;calc()};
+  });
+  calc();
+}
+function calc(){
+  const d=D[cur];
+  d.items.forEach((_,i)=>{const s=S[cur][i];$(`t_${cur}_${i}`).textContent=s.own?'có sẵn':fmt(s.q*s.p)});
+  const t=tot(cur);$('sub').textContent=fmt(t);$('res').textContent=fmt(t*0.15);$('all').textContent=fmt(t*1.15);
+  const all=KEYS.reduce((a,k)=>a+tot(k)*1.15,0);
+  $('sum').innerHTML=`<div>${d.name.split(' (')[0]}<b>${fmt(t*1.15)} đ</b></div><div>Cả 6 hạng mục (có dự phòng)<b>${fmt(all)} đ</b></div><div>Bộ tối thiểu (bếp + than + tương ớt)<b>${fmt((tot('stove')+tot('biochar')+tot('chili'))*1.15)} đ</b></div>`;
+  $('sumT').innerHTML=`<thead><tr><th>Thiết bị</th><th>Dự toán (đ, đã +15%)</th><th>Mức độ rủi ro</th><th>Hoàn vốn tham khảo</th></tr></thead><tbody>`+
+   KEYS.map(k=>{const r={stove:['Thấp','Nhanh, nhờ tiết kiệm nhiên liệu'],rocket:['Thấp','Nhanh'],incin:['Trung bình–cao','Không áp dụng (xử lý rác)'],biochar:['Thấp–trung bình','Vài mùa vụ nếu dùng bón/bán'],pyro:['Cao','Thường không hoàn vốn ở quy mô nhỏ'],chili:['Thấp','Phụ thuộc đầu ra bán hàng']}[k];
+    return `<tr><td>${D[k].name}</td><td class="n">${fmt(tot(k)*1.15)}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`}).join('')+
+   `</tbody><tfoot><tr><td>Cộng tất cả</td><td class="n">${fmt(all)}</td><td colspan="2"></td></tr></tfoot>`;
+}
+render();
+</script>
+</body></html>
