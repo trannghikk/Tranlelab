@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mô hình xanh: bếp không khói · than sinh học · nhiệt phân nhựa · tương ớt</title>
+<meta name="claude:search" content="Bộ tài liệu tiếng Việt về mô hình xanh khép kín: bếp không khói TLUD, lò đốt rác hai buồng, than sinh học từ phế phẩm nông nghiệp, nhiệt phân nhựa PE/PP/PS thành dầu và làm tương ớt. Có sơ đồ vòng tuần hoàn, năm trang chuyên sâu với hình mặt cắt động, thanh trượt và máy tính thông số. Giao diện nền kem, thẻ xanh lá, giống một cuốn cẩm nang kỹ thuật.">
 <style>
 :root{--bg:#f6f3ec;--ink:#22201b;--mut:#6b655a;--card:#fffdf8;--line:#ddd6c6;--acc:#2f6b4f;--acc2:#b4472b;--warn:#fff1d6;--warnl:#e0a53a;--red:#fde8e3;--redl:#c0452b}
 *{box-sizing:border-box}
@@ -289,5 +290,6 @@ function chili(){
   const fn=[stove,inc,bio,pyro,chili][i];g.forEach(id=>$(id).addEventListener('input',fn));fn();
 });
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
