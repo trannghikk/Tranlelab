@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyên sâu · Than sinh học từ phế phẩm nông nghiệp</title><link rel="stylesheet" href="assets/deep.css">
+<style>.bar{height:8px;border-radius:4px;background:#e4ded0;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}</style></head>
+<body>
+<div class="top"><a href="index.html">← Tổng quan</a> · <a href="incinerator.html">← Đốt rác</a> · <a href="pyrolysis.html">Nhựa → dầu →</a></div>
+<header><h1>3. Than sinh học (biochar) từ phế phẩm nông nghiệp</h1>
+<p class="lead">Nhiệt phân sinh khối với rất ít oxy ở 400–600 °C biến phế phẩm thành than ổn định, giàu carbon. Dùng để cải tạo đất, ủ phân, làm viên chất đốt và lọc.</p></header>
+<main>
+
+<h2>Mô phỏng lò hố hình nón (Kon-Tiki)</h2>
+<figure class="fig">
+<svg viewBox="0 0 760 420" role="img" aria-label="Mặt cắt lò hố hình nón">
+ <defs>
+  <linearGradient id="gF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4aa3ff"/><stop offset=".3" stop-color="#ffc13a"/><stop offset="1" stop-color="#ff6a1a" stop-opacity=".85"/></linearGradient>
+  <clipPath id="pit"><path d="M170 160 H590 L470 340 H290z"/></clipPath>
+  <marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4472b"/></marker>
+  <marker id="ab" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fb0"/></marker>
+ </defs>
+ <!-- ground -->
+ <rect x="0" y="160" width="760" height="260" fill="#b79f7b"/>
+ <rect x="0" y="160" width="760" height="10" fill="#8b7452"/>
+ <!-- pit -->
+ <path d="M170 160 H590 L470 340 H290z" fill="#fffdf8" stroke="#4a3b24" stroke-width="3"/>
+ <g clip-path="url(#pit)">
+  <rect id="feed" x="160" y="160" width="440" height="190" fill="#c79a52"/>
+  <rect id="ch" x="160" y="160" width="440" height="0" fill="#2b2b2b"/>
+  <rect id="fr" x="160" y="160" width="440" height="16" fill="#ff7a18" opacity=".85"/>
+  <g id="stalks" stroke="#8c6a32" stroke-width="3" stroke-linecap="round" opacity=".6"></g>
+ </g>
+ <path d="M170 160 H590 L470 340 H290z" fill="none" stroke="#4a3b24" stroke-width="3"/>
+ <!-- flame cap -->
+ <g id="flameCap">
+  <path class="fl" d="M200 156 q-10 -30 4 -46 q8 18 16 4 q10 18 -2 42z" fill="url(#gF)"/>
+  <path class="fl b" d="M250 156 q-12 -40 6 -66 q10 28 20 6 q12 30 -4 60z" fill="url(#gF)"/>
+  <path class="fl" d="M310 156 q-10 -34 6 -56 q8 22 18 4 q12 24 -4 52z" fill="url(#gF)"/>
+  <path class="fl b" d="M370 156 q-12 -44 6 -72 q10 30 22 6 q12 34 -4 66z" fill="url(#gF)"/>
+  <path class="fl" d="M430 156 q-10 -34 6 -56 q8 22 18 4 q12 24 -4 52z" fill="url(#gF)"/>
+  <path class="fl b" d="M490 156 q-12 -40 6 -66 q10 28 20 6 q12 30 -4 60z" fill="url(#gF)"/>
+  <path class="fl" d="M545 156 q-10 -30 4 -46 q8 18 16 4 q10 18 -2 42z" fill="url(#gF)"/>
+ </g>
+ <!-- air arrows from top (oxygen only from top, blocked by flame cap) -->
+ <g stroke="#2a6fb0" stroke-width="2.5" fill="none" marker-end="url(#ab)"><path d="M150 60 Q180 100 200 118"/><path d="M610 60 Q580 100 560 118"/></g>
+ <text x="94" y="50" font-size="12" fill="#2a6fb0">oxy chỉ đi qua mép lửa</text>
+ <!-- gas arrows -->
+ <g id="gas" stroke="#b4472b" stroke-width="2" fill="none" marker-end="url(#ar)"></g>
+ <!-- quench -->
+ <g id="quench" opacity="0">
+  <g stroke="#2a6fb0" stroke-width="3" stroke-linecap="round"><line x1="250" y1="80" x2="262" y2="120"/><line x1="320" y1="70" x2="330" y2="118"/><line x1="390" y1="80" x2="398" y2="120"/><line x1="460" y1="70" x2="468" y2="118"/><line x1="530" y1="80" x2="538" y2="120"/></g>
+  <text x="380" y="52" font-size="13" fill="#2a6fb0" text-anchor="middle" font-weight="700">dập bằng nước: ngừng khi hết khói</text>
+ </g>
+ <!-- labels -->
+ <g font-size="13" fill="#222">
+  <text x="610" y="214"><tspan font-weight="700">Lớp than</tspan></text><text x="610" y="230">đen, xốp, xẹp lại</text>
+  <text x="610" y="290"><tspan font-weight="700">Sinh khối tươi</tspan></text><text x="610" y="306">đang chờ nhiệt tới</text>
+  <text x="610" y="164"><tspan font-weight="700">Mặt cháy</tspan> 450–600 °C</text>
+  <text x="70" y="324" fill="#fff">mặt đất</text>
+ </g>
+</svg>
+<div class="ctl"><label>Tiến trình mẻ: <output id="tv">0%</output><input id="t" type="range" min="0" max="100" value="30"></label></div>
+<div class="readout" id="ro"></div>
+<figcaption>Than tạo ra từ trên xuống: ngọn lửa phủ trên mặt tiêu thụ khí nhiệt phân và ngăn oxy chạm vào than nên than không biến thành tro. Thêm sinh khối từng lớp đến khi đầy hố.</figcaption>
+</figure>
+
+<h2>Than phụ thuộc nhiệt độ nhiệt phân</h2>
+<figure class="fig">
+<div class="ctl"><label>Nhiệt độ nhiệt phân: <output id="pv">500 °C</output><input id="p" type="range" min="300" max="700" step="10" value="500"></label></div>
+<div class="readout" id="pr"></div>
+<figcaption>Giá trị điển hình cho sinh khối gỗ/vỏ cứng, nội suy tuyến tính; biến động lớn theo nguyên liệu và lò. Nhiệt thấp cho nhiều than nhưng còn nhiều chất bay hơi và PAH, nhiệt cao cho than xốp, tro nhiều, kiềm hơn.</figcaption>
+</figure>
+
+<h2>Nguyên liệu phổ biến ở Việt Nam</h2>
+<table>
+<tr><th>Nguyên liệu</th><th>Hiệu suất than (khối lượng khô)</th><th>Carbon trong than</th><th>Tro</th><th>Ghi chú</th></tr>
+<tr><td>Vỏ trấu</td><td>30–40%</td><td>35–45%</td><td>Rất cao (silica 15–25%)</td><td>Nhẹ, dễ kiếm; hợp đất trồng, giá thể; ít hợp làm chất đốt</td></tr>
+<tr><td>Rơm rạ</td><td>25–30%</td><td>~50%</td><td>Cao</td><td>Cần ép bó hoặc cắt ngắn để không cháy nhanh</td></tr>
+<tr><td>Lõi ngô</td><td>22–28%</td><td>~70%</td><td>Thấp</td><td>Than tốt, độ xốp cao</td></tr>
+<tr><td>Vỏ cà phê</td><td>25–30%</td><td>60–68%</td><td>Trung bình</td><td>Giàu kali, phơi khô trước</td></tr>
+<tr><td>Vỏ/xơ dừa, gáo dừa</td><td>28–32%</td><td>80–88%</td><td>Thấp</td><td>Than lọc rất tốt, gáo dừa cứng nên cắt nhỏ</td></tr>
+<tr><td>Mùn cưa, cành cây</td><td>20–25%</td><td>75–85%</td><td>Thấp</td><td>Cần nén hoặc dùng lò có gió thứ cấp</td></tr>
+<tr><td>Bã mía</td><td>22–28%</td><td>~60%</td><td>Trung bình</td><td>Phơi khô kỹ, độ ẩm đầu cao</td></tr>
+</table>
+<div class="box red"><strong>Không dùng</strong>Gỗ ngâm tẩm, ván ép, vật liệu dính thuốc trừ sâu/diệt cỏ nặng hoặc kim loại, nhựa, rác sinh hoạt lẫn. Tạp chất chuyển vào than và vào đất.</div>
+
+<h2>Quy trình làm than bằng lò hố hình nón</h2>
+<ol>
+<li><b>Chuẩn bị:</b> đào hố nón (miệng 1,0–1,5 m, sâu 0,5–0,7 m), phơi nguyên liệu đến &lt; 20% ẩm, chuẩn bị nước và xẻng.</li>
+<li><b>Nhóm lửa:</b> đặt lớp mồi (củi nhỏ, giấy) dưới đáy, rải lớp sinh khối mỏng.</li>
+<li><b>Thêm từng lớp:</b> khi mặt trên đã cháy đều ngọn lửa phủ kín, thêm lớp dày 5–10 cm; giữ ngọn lửa phủ bề mặt để oxy không tiếp xúc than.</li>
+<li><b>Lặp lại</b> đến khi hố đầy hoặc than cao sát miệng.</li>
+<li><b>Dập:</b> khi ngọn lửa tắt dần, phun nước vừa đủ cho than nguội hẳn, không tưới thành vũng. Than ướt sẽ phải phơi.</li>
+<li><b>Thu hoạch:</b> đợi nguội, sàng bỏ tro/thân chưa cháy, bảo quản khô.</li>
+</ol>
+<table>
+<tr><th>Loại lò</th><th>Quy mô</th><th>Thu khí/nhiệt</th><th>Đặc điểm</th></tr>
+<tr><td>Bếp TLUD</td><td>1–3 kg/mẻ</td><td>Dùng nhiệt nấu ăn</td><td>Sạch, ít than</td></tr>
+<tr><td>Lò Kon-Tiki / hố nón</td><td>50–500 kg/mẻ</td><td>Không thu, đốt bề mặt</td><td>Rẻ, nhanh, ít khói nếu giữ ngọn lửa phủ</td></tr>
+<tr><td>Thùng phuy 200 L + ống khói</td><td>20–60 kg/mẻ</td><td>Khí đốt ngay trên ống</td><td>Dễ làm, kiểm soát khói trung bình</td></tr>
+<tr><td>Lò retort kín</td><td>vài trăm kg/ngày</td><td>Thu khí, đốt lại cấp nhiệt</td><td>Sạch, đầu tư cao</td></tr>
+</table>
+
+<h2>Biến than thành "đất sống" (nạp dinh dưỡng)</h2>
+<p>Than mới là vật liệu rỗng, không có dinh dưỡng; nếu trộn thẳng vào đất, nó có thể hút chất dinh dưỡng của cây. Nên nạp trước:</p>
+<ul>
+<li>Nghiền than vụn 2–10 mm.</li>
+<li>Trộn than : phân chuồng/phân ủ = 1 : 1–2 (theo thể tích), tưới ẩm 50–60%.</li>
+<li>Ủ 2–4 tuần, đảo vài lần.</li>
+<li>Bón 1–5% theo thể tích đất (khoảng 0,5–1 kg/m² cho vườn rau), trộn đều 10–20 cm lớp mặt.</li>
+</ul>
+<p class="small">Đất chua, cát hoặc nghèo hữu cơ thường phản hồi tốt hơn đất tốt sẵn. Nên thí nghiệm trên một luống nhỏ trước khi áp dụng đại trà.</p>
+
+<h2>Viên than và than ép</h2>
+<div class="calc">
+<div class="row">
+<label>Bột than (kg)<input id="k_c" type="number" value="10" min="1"></label>
+<label>Bột sắn (% khối lượng than)<input id="k_b" type="number" value="8" step="1"></label>
+<label>Nước nấu hồ (L trên 1 kg bột sắn)<input id="k_w" type="number" value="6" step="0.5"></label>
+</div>
+<div class="readout" id="k_out"></div>
+<p class="small">Hòa bột sắn với nước lạnh, khuấy nóng thành hồ trong, trộn đều vào bột than đến khi nắm lại không vỡ, ép khuôn rồi phơi khô 2–3 ngày. Than ép cháy lâu nhưng sinh khói khi đốt trong bếp thường, nên dùng trong bếp TLUD hoặc lò kín.</p>
+</div>
+
+<h2>Kiểm tra chất lượng tại chỗ</h2>
+<table>
+<tr><th>Phép thử</th><th>Cách làm</th><th>Đạt khi</th></tr>
+<tr><td>Nổi nước</td><td>Thả mẫu than vào nước</td><td>Nổi phần lớn, chìm nhiều là chưa than hóa hoặc còn nhiều tro</td></tr>
+<tr><td>Màu và độ vỡ</td><td>Bẻ đôi</td><td>Đen đều, không còn lõi nâu</td></tr>
+<tr><td>Bẩn tay</td><td>Chà trên giấy trắng</td><td>Để lại vệt đen nhẹ, không phải tro xám</td></tr>
+<tr><td>pH</td><td>Trộn 1 phần than nghiền : 10 phần nước cất, đo sau 30 phút</td><td>pH 7–10 (đất chua cần cao hơn)</td></tr>
+<tr><td>Mùi</td><td>Ngửi</td><td>Không còn mùi hắc ín, khói, dầu</td></tr>
+</table>
+
+<h2>Tính sản lượng và carbon</h2>
+<div class="calc">
+<div class="row">
+<label>Phế phẩm khô (kg)<input id="b_kg" type="number" value="100" min="1"></label>
+<label>Loại<select id="b_t"><option value="0.35,0.40">Vỏ trấu</option><option value="0.28,0.50">Rơm rạ</option><option value="0.25,0.70">Lõi ngô</option><option value="0.28,0.65">Vỏ cà phê</option><option value="0.30,0.85">Gáo dừa</option><option value="0.22,0.80">Mùn cưa / gỗ</option></select></label>
+</div>
+<div class="readout" id="b_out"></div>
+<p class="small">CO₂ quy đổi = carbon × 44/12 là cận trên lượng carbon được giữ; một phần carbon trong than sẽ phân hủy dần theo thời gian trong đất.</p>
+</div>
+
+<div class="box"><strong>An toàn và môi trường</strong>Than mới dập có thể bốc cháy lại, đừng đóng bao khi còn nóng. Đứng đầu hướng gió, mang khẩu trang khi nghiền. Khói của lò hở có thể chứa PAH, vì vậy giữ ngọn lửa phủ bề mặt, tránh đốt ban đêm gần nhà và không đốt khi trời nồm, gió lặng. Hỏi quy định địa phương về đốt phế phẩm.</div>
+</main>
+<footer><a href="index.html">Về trang tổng quan</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d});
+let st='';for(let i=0;i<60;i++){const x=175+Math.random()*410,y=164+Math.random()*180,a=(Math.random()-.5)*2.6;st+=`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*16}" y2="${y+Math.sin(a)*16}"/>`}
+$('stalks').innerHTML=st;
+function upd(){
+  const p=+$('t').value/100;$('tv').textContent=Math.round(p*100)+'%';
+  const top=160,bot=340,H=bot-top, yf=top+Math.min(p,0.98)*H*0.85+8;
+  const chT=top+8+(yf-top-8)*0.2;
+  $('feed').setAttribute('y',yf);$('feed').setAttribute('height',Math.max(0,360-yf));
+  $('ch').setAttribute('y',chT);$('ch').setAttribute('height',Math.max(0,yf-chT));
+  $('fr').setAttribute('y',yf-8);
+  $('ch').setAttribute('y',chT);
+  // gas arrows
+  let g='';[260,330,400,470].forEach(x=>{g+=`<path d="M${x} ${yf-10} V${chT+6}"/>`});$('gas').innerHTML=p>0.97?'':g;
+  const done=p>0.97;
+  $('flameCap').style.opacity=done?Math.max(0,1-(p-0.97)*33):1;
+  $('quench').setAttribute('opacity',p>=0.99?1:0);
+  $('ro').innerHTML=`<div>Giai đoạn<b>${p<0.05?'Nhóm lửa':p<0.99?'Nhiệt phân từ trên xuống':'Dập than'}</b></div><div>Than đã tạo<b>${f(p*30,0)} % khối lượng</b></div><div>Than thành phẩm cuối mẻ<b>~ 25–30%</b></div><div>Ngọn lửa phủ<b>${done?'Tắt dần':'Đang phủ mặt'}</b></div>`;
+}
+$('t').oninput=upd;upd();
+const TT=[300,400,500,600,700],Y=[42,32,28,25,22],PH=[6.5,7.8,8.8,9.6,10.2],S=[5,60,200,320,400],C=[60,72,80,86,90];
+const PAH=['Cao','Trung bình','Thấp','Rất thấp','Rất thấp'],USE=['Chất đốt, không nên bón đất','Đất chua nhẹ, ủ phân','Cải tạo đất, ủ phân, giá thể','Hấp phụ, lọc, giá thể','Lọc, hấp phụ mạnh, đất rất chua'];
+function li(a,T){const i=Math.min(3,Math.max(0,Math.floor((T-300)/100)));const k=(T-TT[i])/100;return a[i]+(a[i+1]-a[i])*k}
+function pr(){const T=+$('p').value;$('pv').textContent=T+' °C';
+ const near=Math.min(4,Math.round((T-300)/100));
+ const bars=(l,v,max,u,d)=>`<div>${l}<b>${f(v,d)} ${u}</b><div class="bar"><i style="width:${v/max*100}%"></i></div></div>`;
+ $('pr').innerHTML=bars('Hiệu suất than',li(Y,T),45,'%',0)+bars('Carbon',li(C,T),95,'%',0)+bars('pH than',li(PH,T),11,'',1)+bars('Diện tích bề mặt',li(S,T),420,'m²/g',0)+`<div>Nguy cơ PAH<b>${PAH[near]}</b></div><div>Phù hợp<b style="font-size:.9rem">${USE[near]}</b></div>`}
+$('p').oninput=pr;pr();
+function kb(){const c=+$('k_c').value,b=+$('k_b').value/100,w=+$('k_w').value;const sx=c*b;
+ $('k_out').innerHTML=`<div>Bột sắn<b>${f(sx,2)} kg</b></div><div>Nước nấu hồ<b>${f(sx*w,1)} L</b></div><div>Than ép thu được (ước)<b>${f(c+sx,1)} kg khô</b></div>`}
+['k_c','k_b','k_w'].forEach(i=>$(i).oninput=kb);kb();
+function bio(){const [y,c]=$('b_t').value.split(',').map(Number),kg=+$('b_kg').value;const ch=kg*y,ca=ch*c;
+ $('b_out').innerHTML=`<div>Than thu được<b>${f(ch,1)} kg</b></div><div>Carbon trong than<b>${f(ca,1)} kg</b></div><div>CO₂ quy đổi<b>${f(ca*44/12,0)} kg</b></div><div>Đủ bón cho<b>${f(ch/0.75,0)} m² vườn</b></div>`}
+['b_kg','b_t'].forEach(i=>$(i).oninput=bio);bio();
+</script>
+</body></html>

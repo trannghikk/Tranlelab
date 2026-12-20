@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyên sâu · Đốt rác không khói</title><link rel="stylesheet" href="assets/deep.css"></head>
+<body>
+<div class="top"><a href="index.html">← Tổng quan</a> · <a href="stove.html">← Bếp</a> · <a href="biochar.html">Than sinh học →</a></div>
+<header><h1>2. Đốt rác không khói: lò hai buồng có đốt khí thứ cấp</h1>
+<p class="lead">"Không khói" thực chất là cháy hết: đủ nhiệt, đủ thời gian lưu, đủ trộn khí và đủ oxy. Mô hình này chỉ dành cho rác hữu cơ khô, sạch, không lẫn nhựa halogen.</p></header>
+<main>
+
+<div class="box red"><strong>Giới hạn của mô hình</strong>Lò quy mô nhỏ không thể xử lý an toàn nhựa PVC, túi ni lông lẫn, cao su, gỗ ngâm tẩm, pin, rác y tế. Chúng sinh dioxin, furan, HCl và kim loại nặng. Những loại này phải tái chế, thu gom riêng hoặc đưa vào cơ sở xử lý có giấy phép.</div>
+
+<h2>Mô phỏng mặt cắt lò hai buồng</h2>
+<figure class="fig">
+<svg viewBox="0 0 900 450" role="img" aria-label="Mặt cắt lò hai buồng">
+ <defs>
+  <linearGradient id="gF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4aa3ff"/><stop offset=".3" stop-color="#ffc13a"/><stop offset="1" stop-color="#ff6a1a" stop-opacity=".85"/></linearGradient>
+  <marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  <linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ffd7a0"/></linearGradient>
+ </defs>
+ <rect x="30" y="398" width="560" height="8" fill="#9b9484"/>
+ <!-- primary chamber -->
+ <rect x="60" y="220" width="200" height="178" fill="#e8e4da" stroke="#444" stroke-width="3"/>
+ <rect x="72" y="232" width="176" height="154" fill="#f9f6ee" stroke="#777"/>
+ <!-- waste pile -->
+ <path d="M78 350 L110 290 L150 318 L190 280 L232 330 L242 350z" fill="#8a6a3c"/>
+ <path d="M92 350 L130 308 L172 335 L212 300 L230 350z" fill="#6b5028"/>
+ <path class="fl" d="M110 300 q-8 -24 4 -36 q6 14 12 2 q8 14 -2 34z" fill="url(#gF)"/>
+ <path class="fl b" d="M178 296 q-8 -24 4 -36 q6 14 12 2 q8 14 -2 34z" fill="url(#gF)"/>
+ <!-- grate -->
+ <rect x="72" y="350" width="176" height="6" fill="#333"/>
+ <g stroke="#333" stroke-width="3"><line x1="86" y1="356" x2="86" y2="376"/><line x1="130" y1="356" x2="130" y2="376"/><line x1="174" y1="356" x2="174" y2="376"/><line x1="218" y1="356" x2="218" y2="376"/></g>
+ <rect x="72" y="378" width="176" height="8" fill="#b9b3a3"/><text x="160" y="372" font-size="11" text-anchor="middle" fill="#555">tro</text>
+ <!-- door -->
+ <rect x="60" y="232" width="12" height="60" fill="#777"/><text x="40" y="266" font-size="11" fill="#555" text-anchor="end">cửa nạp</text>
+ <!-- primary air -->
+ <path class="flow" d="M110 440 V392" stroke="#2a6fb0" stroke-width="3"/><path class="flow" d="M210 440 V392" stroke="#2a6fb0" stroke-width="3"/>
+ <text x="160" y="436" font-size="12" fill="#2a6fb0" text-anchor="middle">gió sơ cấp (chỉnh được)</text>
+ <!-- throat -->
+ <rect x="260" y="232" width="50" height="36" fill="#f9f6ee" stroke="#444" stroke-width="3"/>
+ <!-- secondary chamber -->
+ <rect x="310" y="220" width="210" height="178" fill="#e8e4da" stroke="#444" stroke-width="3"/>
+ <rect x="322" y="232" width="186" height="154" id="sec" fill="url(#gT)" opacity=".55"/>
+ <!-- baffle (zigzag) -->
+ <rect x="360" y="232" width="10" height="110" fill="#c9bfa5" stroke="#777"/>
+ <rect x="440" y="276" width="10" height="110" fill="#c9bfa5" stroke="#777"/>
+ <path class="flow" d="M262 250 H345 V360 H405 V250 H475 V360 H500 V232" fill="none" stroke="#c0452b" stroke-width="3"/>
+ <!-- burner + air injectors -->
+ <rect x="326" y="350" width="26" height="22" fill="#555"/><path class="fl" d="M330 350 q-4 -16 4 -24 q4 10 8 2 q6 10 -2 22z" fill="url(#gF)"/>
+ <text x="338" y="392" font-size="11" text-anchor="middle" fill="#555">mỏ đốt mồi</text>
+ <g stroke="#2a6fb0" stroke-width="3"><path class="flow" d="M405 440 V392"/></g>
+ <text x="420" y="436" font-size="12" fill="#2a6fb0">gió thứ cấp</text>
+ <!-- thermometer -->
+ <rect x="490" y="200" width="8" height="40" fill="#fff" stroke="#333"/><rect x="491" y="214" width="6" height="26" fill="#d33" id="therm"/>
+ <!-- stack -->
+ <rect x="498" y="60" width="52" height="160" fill="#d7d2c4" stroke="#444" stroke-width="3"/><rect x="508" y="62" width="32" height="156" fill="#f9f6ee"/>
+ <path class="flow" d="M524 220 V66" stroke="#c0452b" stroke-width="3"/>
+ <!-- smoke -->
+ <g id="smoke" fill="#444">
+  <circle class="smk" cx="524" cy="56" r="14"/><circle class="smk d1" cx="532" cy="52" r="18"/><circle class="smk d2" cx="518" cy="50" r="16"/><circle class="smk d3" cx="526" cy="54" r="20"/>
+ </g>
+ <!-- labels -->
+ <g font-size="13" fill="#222">
+  <line x1="260" y1="312" x2="260" y2="312"/>
+  <text x="570" y="110"><tspan font-weight="700">Ống khói</tspan> cao ≥ 3–4 m</text>
+  <text x="570" y="150">Đo nhiệt buồng 2</text><line x1="498" y1="214" x2="565" y2="150" stroke="#888"/>
+  <text x="570" y="270"><tspan font-weight="700">Buồng 2</tspan>: khí quanh co qua</text><text x="570" y="288">vách ngăn để trộn và kéo dài thời gian lưu</text><line x1="520" y1="300" x2="565" y2="272" stroke="#888"/>
+  <text x="570" y="338"><tspan font-weight="700">Buồng 1</tspan>: rác khô cháy thiếu gió,</text><text x="570" y="356">sinh khí cháy được và bồ hóng</text>
+  <line x1="260" y1="340" x2="565" y2="340" stroke="#bbb" stroke-dasharray="3 3"/>
+ </g>
+</svg>
+<div class="ctl">
+ <label>Nhiệt độ buồng 2: <output id="tv">850 °C</output><input id="T" type="range" min="500" max="1100" step="10" value="850"></label>
+ <label>Thể tích buồng 2: <output id="vv">200 lít</output><input id="V" type="range" min="60" max="500" step="10" value="200"></label>
+ <label>Rác đốt: <output id="kv">10 kg/giờ</output><input id="K" type="range" min="2" max="30" step="1" value="10"></label>
+</div>
+<div class="readout" id="ro"></div>
+<figcaption>Kéo thanh nhiệt độ xuống dưới 850 °C hoặc thu nhỏ buồng 2 để thấy khói xuất hiện ở ống khói. Đường đỏ động là đường đi của khí nóng qua các vách ngăn.</figcaption>
+</figure>
+
+<h2>Quy tắc 3T + O</h2>
+<table>
+<tr><th>Chữ</th><th>Nghĩa</th><th>Giá trị tham chiếu</th><th>Làm thế nào ở lò nhỏ</th></tr>
+<tr><td>T (Temperature)</td><td>Nhiệt độ</td><td>≥ 850 °C ở buồng thứ cấp (≥ 1100 °C nếu rác có &gt;1% hợp chất halogen hữu cơ, tức là không nên đốt)</td><td>Mỏ đốt mồi/than hồng, cách nhiệt buồng bằng gạch chịu lửa, đo nhiệt liên tục</td></tr>
+<tr><td>T (Time)</td><td>Thời gian lưu khí</td><td>≥ 2 giây</td><td>Tính thể tích buồng 2 theo lưu lượng khí (máy tính bên dưới)</td></tr>
+<tr><td>T (Turbulence)</td><td>Trộn khí với gió</td><td>Dòng xoáy, vách ngăn</td><td>Vách ngăn so le, đầu phun gió thứ cấp theo phương tiếp tuyến</td></tr>
+<tr><td>O (Oxygen)</td><td>Oxy dư</td><td>≥ 6% O₂ trong khí thải khô</td><td>Điều chỉnh gió thứ cấp, theo dõi màu lửa (vàng cam là thiếu gió)</td></tr>
+</table>
+<p class="small">Vùng nhiệt 200–450 °C khi khí nguội dần là nơi dioxin dễ tái hình thành nếu rác có clo. Đó là lý do cấm đốt nhựa PVC chứ không chỉ "làm nóng hơn".</p>
+
+<h2>Cái gì được và không được vào lò</h2>
+<table>
+<tr><th>Nhóm</th><th>Ví dụ</th><th>Xử lý</th></tr>
+<tr><td>Được đốt (khô, sạch)</td><td>Cành lá khô, vỏ trấu, vỏ lạc, rơm, giấy bìa sạch, gỗ chưa xử lý</td><td>Vào lò khi độ ẩm &lt; 20–25%</td></tr>
+<tr><td>Ủ phân/biogas</td><td>Rau, trái cây, thức ăn thừa, cỏ tươi</td><td>Hữu cơ ướt đốt tốn nhiệt, sinh khói trắng, nên ủ phân</td></tr>
+<tr><td>Nhiệt phân kín</td><td>PE, PP, PS sạch</td><td>Xem trang nhựa → dầu</td></tr>
+<tr><td>Tái chế</td><td>Chai PET, kim loại, thủy tinh, giấy tốt</td><td>Điểm thu gom, vựa ve chai</td></tr>
+<tr><td>Cấm đốt</td><td>PVC, ni lông lẫn, cao su, xốp bọc dây điện, pin, ắc quy, rác y tế, sơn, hóa chất</td><td>Thu gom nguy hại theo quy định địa phương</td></tr>
+</table>
+
+<h2>Tính thể tích buồng thứ cấp</h2>
+<div class="calc">
+<div class="row">
+<label>Rác đốt (kg/giờ)<input id="i_kg" type="number" value="10" min="1"></label>
+<label>Khí thải riêng (Nm³/kg)<input id="i_nm" type="number" value="8" step="0.5"></label>
+<label>Nhiệt độ (°C)<input id="i_t" type="number" value="850"></label>
+<label>Thời gian lưu (s)<input id="i_s" type="number" value="2" step="0.5"></label>
+<label>Hệ số dự phòng<input id="i_m" type="number" value="1.3" step="0.1"></label>
+</div>
+<div class="readout" id="i_out"></div>
+<p class="small">Lưu lượng thực tế = kg/giờ × Nm³/kg × (T+273)/273 ÷ 3600. Rác khô nhiều sinh khối cho khoảng 6–9 Nm³/kg tùy lượng gió dư.</p>
+</div>
+
+<h2>Quy trình vận hành</h2>
+<ol>
+<li><b>Gia nhiệt buồng 2 trước:</b> mồi buồng thứ cấp đến ≥ 850 °C mới nạp rác.</li>
+<li><b>Nạp rác khô từng mẻ nhỏ</b> (không nhồi đầy), cửa nạp đóng kín khi đốt.</li>
+<li><b>Chỉnh gió sơ cấp</b> sao cho rác cháy âm ỉ, không cháy bùng làm quá tải buồng 2.</li>
+<li><b>Theo dõi nhiệt buồng 2:</b> nếu xuống dưới 850 °C, ngừng nạp và tăng gió thứ cấp/mỏ mồi.</li>
+<li><b>Dừng nạp</b> trước khi tắt ít nhất 30 phút để buồng 2 đốt hết khí tồn.</li>
+<li><b>Lấy tro khi nguội</b>, đeo khẩu trang và găng; tro rác sạch chôn lấp hoặc dùng cải tạo đất ở mức nhỏ, không rải gần nguồn nước.</li>
+</ol>
+
+<h2>Xử lý sự cố</h2>
+<table>
+<tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
+<tr><td>Khói đen đầu ống khói</td><td>Buồng 2 nguội, thiếu gió, nạp quá nhanh</td><td>Ngừng nạp, nâng nhiệt buồng 2, tăng gió</td></tr>
+<tr><td>Khói trắng</td><td>Rác ẩm, hơi nước</td><td>Phơi rác trước, nạp ít hơn</td></tr>
+<tr><td>Mùi hăng, cay mắt</td><td>Có nhựa/cao su lẫn</td><td>Dừng ngay, tách lại rác, thông gió</td></tr>
+<tr><td>Cửa nạp phun lửa</td><td>Áp lực dương, ống khói thấp/tắc</td><td>Tăng chiều cao ống khói, vệ sinh bồ hóng</td></tr>
+<tr><td>Tro vón cục, xỉ</td><td>Nhiệt buồng 1 quá cao, tạp chất silic/kiềm</td><td>Giảm gió sơ cấp, nạp ít hơn</td></tr>
+</table>
+
+<div class="box"><strong>Pháp lý</strong>Nhiều địa phương hạn chế hoặc cấm đốt rác ngoài trời và lò không đạt chuẩn. Hãy kiểm tra quy định trước khi xây, và coi mô hình này là thí nghiệm kỹ thuật chứ không phải giải pháp xử lý rác sinh hoạt hằng ngày.</div>
+</main>
+<footer>Số liệu là điểm khởi đầu thiết kế. <a href="index.html">Về trang tổng quan</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const NM=8;
+function upd(){
+  const T=+$('T').value,V=+$('V').value,K=+$('K').value;
+  $('tv').textContent=T+' °C';$('vv').textContent=V+' lít';$('kv').textContent=K+' kg/giờ';
+  const q=K*NM/3600*(T+273.15)/273.15;       // m3/s
+  const dwell=V/1000/q;
+  const sT=Math.max(0,(850-T)/250);           // thiếu nhiệt
+  const sD=Math.max(0,(2-dwell)/2);           // thiếu thời gian
+  const s=Math.min(1,Math.max(sT,sD)*1.1);
+  $('smoke').style.setProperty('--o',(s*0.75).toFixed(2));
+  document.querySelectorAll('.smk').forEach(e=>e.style.setProperty('--o',(s*0.75).toFixed(2)));
+  $('smoke').style.display=s<0.03?'none':'';
+  const h=Math.min(1,Math.max(0,(T-500)/600));
+  $('sec').setAttribute('opacity',(0.2+0.6*h).toFixed(2));
+  $('therm').setAttribute('y',240-26*(0.3+0.7*h));$('therm').setAttribute('height',26*(0.3+0.7*h));
+  const ok=T>=850&&dwell>=2;
+  $('ro').innerHTML=`<div>Lưu lượng khí<b>${f(q,3)} m³/s</b></div><div>Thời gian lưu<b>${f(dwell,2)} giây</b></div><div>Nhiệt độ<b>${T>=850?'Đạt ≥ 850 °C':'Thiếu nhiệt'}</b></div><div>Kết luận<b style="color:${ok?'#2f6b4f':'#b4472b'}">${ok?'Đạt: cháy hết':'Chưa đạt: có khói'}</b></div>`;
+}
+['T','V','K'].forEach(i=>$(i).oninput=upd);upd();
+function calc(){const kg=+$('i_kg').value,nm=+$('i_nm').value,T=+$('i_t').value,s=+$('i_s').value,m=+$('i_m').value;
+ const q=kg*nm/3600*(T+273.15)/273.15,v=q*s;
+ $('i_out').innerHTML=`<div>Lưu lượng thực tế<b>${f(q,3)} m³/s</b></div><div>Thể tích tối thiểu<b>${f(v*1000,0)} lít</b></div><div>Thể tích thiết kế<b>${f(v*1000*m,0)} lít</b></div>`;}
+['i_kg','i_nm','i_t','i_s','i_m'].forEach(i=>$(i).oninput=calc);calc();
+</script>
+</body></html>
