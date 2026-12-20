@@ -11,6 +11,7 @@ fs.mkdirSync(OUT, { recursive: true });
 // Lấy mảng S từ narration.html (một nguồn duy nhất cho lời dẫn)
 const nar = fs.readFileSync(path.join(ROOT, 'narration.html'), 'utf8');
 const S = new Function(nar.match(/const S=(\[[\s\S]*?\n\]);\nconst \$=/)[1].replace(/^/, 'return ') )();
+if (process.env.DURS) process.env.DURS.split(',').forEach((x, i) => { S[i].d = +x; });
 
 const OVERLAY_CSS = `
 .ov-tag{position:fixed;top:16px;left:22px;background:#2f6b4f;color:#fff;font:700 20px Inter,sans-serif;padding:8px 18px;border-radius:999px;z-index:99}
